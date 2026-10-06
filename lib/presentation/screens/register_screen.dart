@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
-import '../../core/app_theme.dart';
+import 'package:go_router/go_router.dart';
+import '../../core/feedback_helper.dart';
+import '../../core/exceptions.dart';
 import '../../data/models/user.dart';
 import '../../data/repositories/user_repository.dart';
-import '../widgets/dashbord_widgets.dart';
-import 'login_screen.dart';
+import '../widgets/dashboard_widgets.dart';
+import '../widgets/password_field.dart';
+import '../../l10n/app_localizations.dart';
 
-/// =====================================================
-/// 📝 REGISTER SCREEN
-/// =====================================================
+/// Écran d'inscription avec formulaire nom, email, mot de passe et confirmation.
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
-
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
 }
@@ -22,8 +22,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _passwordCtrl = TextEditingController();
   final _confirmCtrl = TextEditingController();
   bool _loading = false;
-  bool _obscure = true;
-
   final _repo = UserRepository();
 
   @override
@@ -36,40 +34,27 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   Future<void> _register() async {
+    final l10n = AppLocalizations.of(context);
     if (!_formKey.currentState!.validate()) return;
     setState(() => _loading = true);
-
     try {
       final user = User(
         name: _nameCtrl.text.trim(),
-        email: _emailCtrl.text.trim(),
+        email: _emailCtrl.text.trim().isEmpty ? null : _emailCtrl.text.trim(),
         password: _passwordCtrl.text.trim(),
-        createdAt: DateTime.now().toIso8601String(),
+        createdAt: DateTime.now(),
       );
-
       await _repo.insertUser(user);
-
       if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Compte créé avec succès !"),
-          backgroundColor: AppColors.success,
-        ),
-      );
-
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const LoginScreen()),
-      );
+      showSuccess(context, l10n.accountCreated);
+      context.go('/login');
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text("Erreur : ${e.toString()}"),
-          backgroundColor: AppColors.danger,
-        ),
-      );
+      if (e is AppException) {
+        showError(context, e.message);
+      } else {
+        showError(context, l10n.genericError(e.toString()));
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -77,10 +62,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text("Créer un compte"),
+        title: Text(l10n.register),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded),
           onPressed: () => Navigator.pop(context),
@@ -94,141 +81,87 @@ class _RegisterScreenState extends State<RegisterScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 12),
-
-                const Text(
-                  "Inscription",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 26,
-                    fontWeight: FontWeight.bold,
+                // Logo
+                Center(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(22),
+                    child: Image.asset(
+                      'assets/logo_register.png',
+                      width: 80,
+                      height: 80,
+                    ),
                   ),
+                ),
+                const SizedBox(height: 20),
+                // Titre de l'écran
+                Text(
+                  l10n.register,
+                  style: TextStyle(color: cs.onSurface, fontSize: 26, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 6),
-                const Text(
-                  "Créez votre compte DafatirPro",
-                  style: TextStyle(color: Colors.white54, fontSize: 14),
+                Text(
+                  l10n.welcome,
+                  style: TextStyle(color: cs.onSurface.withValues(alpha: 0.54), fontSize: 14),
                 ),
                 const SizedBox(height: 30),
-
-                /// NOM
+                // Champ nom complet
                 AppTextField(
-                  label: "Nom complet",
+                  label: l10n.fullName,
                   controller: _nameCtrl,
                   prefixIcon: Icons.person_outline,
-                  validator: (v) => v == null || v.isEmpty ? "Nom requis" : null,
+                  validator: (v) => v == null || v.isEmpty ? l10n.nameRequired : null,
                 ),
                 const SizedBox(height: 14),
-
-                /// EMAIL
-                AppTextField(
-                  label: "Email",
+                // Champ email (optionnel)
+                TextFormField(
                   controller: _emailCtrl,
                   keyboardType: TextInputType.emailAddress,
-                  prefixIcon: Icons.email_outlined,
-                  validator: (v) =>
-                      v == null || !v.contains('@') ? "Email invalide" : null,
+                  decoration: InputDecoration(
+                    labelText: l10n.email,
+                    prefixIcon: const Icon(Icons.email_outlined),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                  ),
+                  validator: (v) {
+                    if (v == null || v.trim().isEmpty) return null;
+                    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v.trim())) {
+                      return l10n.emailInvalid;
+                    }
+                    return null;
+                  },
                 ),
                 const SizedBox(height: 14),
-
-                /// PASSWORD
-                TextFormField(
+                // Champ mot de passe
+                PasswordField(
                   controller: _passwordCtrl,
-                  obscureText: _obscure,
-                  style: const TextStyle(color: Colors.white),
-                  validator: (v) =>
-                      v == null || v.length < 6 ? "Min. 6 caractères" : null,
-                  decoration: InputDecoration(
-                    labelText: "Mot de passe",
-                    labelStyle: const TextStyle(color: Colors.white60),
-                    prefixIcon: const Icon(Icons.lock_outline, color: Colors.white54),
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscure ? Icons.visibility_off : Icons.visibility,
-                        color: Colors.white38,
-                      ),
-                      onPressed: () => setState(() => _obscure = !_obscure),
-                    ),
-                    filled: true,
-                    fillColor: AppColors.surface,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: BorderSide.none,
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: const BorderSide(color: AppColors.secondary),
-                    ),
-                    errorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: const BorderSide(color: AppColors.danger),
-                    ),
-                    focusedErrorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: const BorderSide(color: AppColors.danger),
-                    ),
-                  ),
+                  label: l10n.password,
+                  validator: (v) => v == null || v.length < 6 ? l10n.shortPassword : null,
                 ),
                 const SizedBox(height: 14),
-
-                /// CONFIRM PASSWORD
-                TextFormField(
+                // Champ confirmation mot de passe
+                PasswordField(
                   controller: _confirmCtrl,
-                  obscureText: _obscure,
-                  style: const TextStyle(color: Colors.white),
-                  validator: (v) =>
-                      v != _passwordCtrl.text ? "Mots de passe différents" : null,
-                  decoration: InputDecoration(
-                    labelText: "Confirmer le mot de passe",
-                    labelStyle: const TextStyle(color: Colors.white60),
-                    prefixIcon: const Icon(Icons.lock_outline, color: Colors.white54),
-                    filled: true,
-                    fillColor: AppColors.surface,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: BorderSide.none,
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: const BorderSide(color: AppColors.secondary),
-                    ),
-                    errorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: const BorderSide(color: AppColors.danger),
-                    ),
-                    focusedErrorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: const BorderSide(color: AppColors.danger),
-                    ),
-                  ),
+                  label: l10n.confirmPassword,
+                  validator: (v) => v != _passwordCtrl.text ? l10n.passwordMismatch : null,
                 ),
                 const SizedBox(height: 32),
-
-                /// REGISTER BUTTON
+                // Bouton d'inscription
                 PrimaryButton(
-                  label: "Créer le compte",
+                  label: l10n.signUp,
                   onPressed: _register,
                   isLoading: _loading,
                 ),
                 const SizedBox(height: 16),
-
-                /// LOGIN LINK
+                // Lien vers la connexion
                 Center(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text(
-                        "Déjà inscrit ? ",
-                        style: TextStyle(color: Colors.white54),
-                      ),
+                      Text(l10n.alreadyAccount, style: TextStyle(color: cs.onSurface.withValues(alpha: 0.54))),
                       GestureDetector(
-                        onTap: () => Navigator.pop(context),
-                        child: const Text(
-                          "Se connecter",
-                          style: TextStyle(
-                            color: AppColors.secondary,
-                            fontWeight: FontWeight.bold,
-                          ),
+                        onTap: () => context.go('/login'),
+                        child: Text(
+                          l10n.signIn,
+                          style: TextStyle(color: cs.secondary, fontWeight: FontWeight.bold),
                         ),
                       ),
                     ],

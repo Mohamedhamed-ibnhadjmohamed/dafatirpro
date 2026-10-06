@@ -1,29 +1,84 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'core/app_theme.dart';
-import 'presentation/screens/splash_screen.dart';
+import 'core/session_manager.dart';
+import 'core/session_provider.dart';
+import 'core/theme_provider.dart';
+import 'core/locale_provider.dart';
+import 'core/currency_provider.dart';
+import 'core/country_provider.dart';
+import 'core/pro_manager.dart';
+import 'core/pro_provider.dart';
+import 'core/router.dart';
+import 'l10n/app_localizations.dart';
+import 'data/services/notification_service.dart';
 
-void main() {
-  runApp(const DafatirProApp());
+/// Point d'entrée de l'application. Initialise le binding Flutter,
+/// les services (session, notifications) et les providers (thème, locale, devise),
+/// puis injecte ces dépendances dans l'arbre widget avant de lancer l'application.
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await SessionManager.instance.init();
+  await NotificationService.instance.init();
+  await NotificationService.instance.syncRecurringEntries();
+  final theme = ThemeProvider(SessionManager.instance);
+  await theme.load();
+  final locale = LocaleProvider(SessionManager.instance);
+  await locale.load();
+  final currency = CurrencyProvider(SessionManager.instance);
+  await currency.load();
+  final country = CountryProvider(SessionManager.instance);
+  await country.load();
+  await ProManager.instance.init();
+  final proProvider = ProProvider(ProManager.instance);
+  final sessionProvider = SessionProvider(SessionManager.instance);
+  // Injection des providers dans l'arbre widget via MultiProvider
+  runApp(
+    MultiProvider(
+      providers: [
+        Provider.value(value: SessionManager.instance),
+        ChangeNotifierProvider.value(value: sessionProvider),
+        ChangeNotifierProvider.value(value: theme),
+        ChangeNotifierProvider.value(value: locale),
+        ChangeNotifierProvider.value(value: currency),
+        ChangeNotifierProvider.value(value: country),
+        ChangeNotifierProvider.value(value: proProvider),
+      ],
+      child: const DafatirProApp(),
+    ),
+  );
 }
 
-/// ==========================================
-/// 🚀 ROOT APP
-/// ==========================================
+/// Widget racine de l'application DafatirPro.
+/// Utilise un seul GoRouter avec ShellRoute + refreshListenable pour la navigation.
 class DafatirProApp extends StatelessWidget {
   const DafatirProApp({super.key});
-
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    final themeMode = context.watch<ThemeProvider>().mode;
+    final locale = context.watch<LocaleProvider>().locale;
+    return MaterialApp.router(
       debugShowCheckedModeBanner: false,
-
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.dark,
-
-      title: "DafatirPro / دفاتر برو",
-
-      home: const SplashScreen(),
+      themeMode: themeMode,
+      locale: locale,
+      title: 'DafatirPro / دفاتر برو',
+      routerConfig: createRouter(),
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      localeResolutionCallback: (locale, supported) {
+        if (locale == null) return const Locale('fr');
+        for (final l in supported) {
+          if (l.languageCode == locale.languageCode) return locale;
+        }
+        return const Locale('fr');
+      },
     );
   }
 }
