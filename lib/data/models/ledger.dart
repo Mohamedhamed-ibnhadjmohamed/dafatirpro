@@ -41,7 +41,7 @@ class Ledger {
         userId: map['user_id'] as int? ?? 0,
         name: map['name'] as String? ?? '',
         description: map['description'] as String?,
-        color: map['color'] as String? ?? '#006F7B',
+        color: map['color'] as String? ?? '#2563EB',
         icon: map['icon'] as String? ?? 'book',
         createdAt: DateTime.tryParse(map['created_at'] as String? ?? '') ?? DateTime.now(),
         budget: (map['budget'] as num?)?.toDouble(),

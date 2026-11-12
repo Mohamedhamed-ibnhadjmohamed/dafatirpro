@@ -1,35 +1,36 @@
 import 'package:flutter/material.dart';
-import 'app_theme.dart';
+
 import 'exceptions.dart';
 import 'logger_service.dart';
 
-/// Affiche un SnackBar de succès (fond vert) avec un message donné.
+/// Affiche un SnackBar de succès avec un message donné.
 void showSuccess(BuildContext context, String message) {
-  final cs = Theme.of(context).colorScheme;
+  final scheme = Theme.of(context).colorScheme;
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
-        content: Text(message, style: TextStyle(color: cs.surface)),
-        backgroundColor: AppColors.success,
+        content: Text(message, style: TextStyle(color: scheme.onSecondary)),
+        backgroundColor: scheme.secondary,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sm)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         margin: const EdgeInsets.all(12),
         duration: const Duration(seconds: 2),
       ),
     );
 }
 
-/// Affiche un SnackBar d'erreur (fond rouge) avec un message donné.
+/// Affiche un SnackBar d'erreur avec un message donné.
 void showError(BuildContext context, String message) {
+  final scheme = Theme.of(context).colorScheme;
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
-        content: Text(message, style: const TextStyle(color: Colors.white)),
-        backgroundColor: AppColors.danger,
+        content: Text(message, style: TextStyle(color: scheme.onError)),
+        backgroundColor: scheme.error,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sm)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         margin: const EdgeInsets.all(12),
         duration: const Duration(seconds: 3),
       ),

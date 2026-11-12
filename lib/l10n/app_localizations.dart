@@ -38,6 +38,7 @@ class AppLocalizations {
   String get search => _t({'fr': 'Rechercher...', 'en': 'Search...', 'ar': 'بحث...'});
   String get refresh => _t({'fr': 'Actualiser', 'en': 'Refresh', 'ar': 'تحديث'});
   String get close => _t({'fr': 'Fermer', 'en': 'Close', 'ar': 'إغلاق'});
+  String get back => _t({'fr': 'Retour', 'en': 'Back', 'ar': 'رجوع'});
   String get confirm => _t({'fr': 'Confirmer', 'en': 'Confirm', 'ar': 'تأكيد'});
   String get error => _t({'fr': 'Erreur', 'en': 'Error', 'ar': 'خطأ'});
   String get success => _t({'fr': 'Succès', 'en': 'Success', 'ar': 'نجاح'});
@@ -66,6 +67,16 @@ class AppLocalizations {
   String get passwordMismatch => _t({'fr': 'Mots de passe différents', 'en': 'Passwords do not match', 'ar': 'كلمتا المرور غير متطابقتين'});
   String get accountCreated => _t({'fr': 'Compte créé avec succès !', 'en': 'Account created successfully!', 'ar': 'تم إنشاء الحساب بنجاح!'});
   String get wrongCredentials => _t({'fr': 'Identifiant ou mot de passe incorrect', 'en': 'Wrong identifier or password', 'ar': 'المعرّف أو كلمة المرور خاطئة'});
+  String get continueWithoutAccount => _t({'fr': 'Continuer sans compte', 'en': 'Continue without an account', 'ar': 'المتابعة بدون حساب'});
+  String get orLabel => _t({'fr': 'ou', 'en': 'or', 'ar': 'أو'});
+  String get localMode => _t({'fr': 'Mode local', 'en': 'Local mode', 'ar': 'الوضع المحلي'});
+  String get localUser => _t({'fr': 'Utilisateur local', 'en': 'Local user', 'ar': 'مستخدم محلي'});
+  String get localModeHint => _t({'fr': 'Vos données sont enregistrées uniquement sur cet appareil. Créez un compte pour les protéger par un mot de passe.', 'en': 'Your data is stored only on this device. Create an account to protect it with a password.', 'ar': 'يتم تخزين بياناتك على هذا الجهاز فقط. أنشئ حسابًا لحمايتها بكلمة مرور.'});
+  String get createAccount => _t({'fr': 'Créer un compte', 'en': 'Create an account', 'ar': 'إنشاء حساب'});
+  String get signInToAccount => _t({'fr': 'Se connecter à un compte', 'en': 'Sign in to an account', 'ar': 'تسجيل الدخول إلى حساب'});
+  String get exitLocalMode => _t({'fr': 'Quitter le mode local', 'en': 'Exit local mode', 'ar': 'الخروج من الوضع المحلي'});
+  String get exitLocalModeConfirm => _t({'fr': 'Vous pourrez continuer en mode local plus tard. Vos données resteront sur cet appareil.', 'en': 'You can continue in local mode later. Your data will remain on this device.', 'ar': 'يمكنك المتابعة في الوضع المحلي لاحقًا. ستبقى بياناتك على هذا الجهاز.'});
+  String get localDataMoved => _t({'fr': 'Vos données locales ont été rattachées à votre nouveau compte.', 'en': 'Your local data has been linked to your new account.', 'ar': 'تم ربط بياناتك المحلية بحسابك الجديد.'});
   String get fullName => _t({'fr': 'Nom complet', 'en': 'Full name', 'ar': 'الاسم الكامل'});
   String get identifier => _t({'fr': 'Identifiant', 'en': 'Identifier', 'ar': 'المعرّف'});
   String get role => _t({'fr': 'Rôle', 'en': 'Role', 'ar': 'الدور'});
@@ -90,6 +101,7 @@ class AppLocalizations {
   String get expenses => _t({'fr': 'Dépenses', 'en': 'Expenses', 'ar': 'المصروفات'});
   String get totalBalance => _t({'fr': 'Solde global', 'en': 'Total balance', 'ar': 'الرصيد الإجمالي'});
   String get netBalance => _t({'fr': 'Bilan net', 'en': 'Net balance', 'ar': 'صافي الرصيد'});
+  String get balance => _t({'fr': 'Solde', 'en': 'Balance', 'ar': 'الرصيد'});
   String get amount => _t({'fr': 'Montant', 'en': 'Amount', 'ar': 'المبلغ'});
   String get description => _t({'fr': 'Description', 'en': 'Description', 'ar': 'الوصف'});
   String get date => _t({'fr': 'Date', 'en': 'Date', 'ar': 'التاريخ'});
@@ -127,6 +139,7 @@ class AppLocalizations {
   String get ledgerUpdated => _t({'fr': 'Cahier modifié', 'en': 'Ledger updated', 'ar': 'تم تحديث الدفتر'});
   String get ledgerDeleted => _t({'fr': 'Cahier supprimé', 'en': 'Ledger deleted', 'ar': 'تم حذف الدفتر'});
   String get deleteLedger => _t({'fr': 'Supprimer le cahier', 'en': 'Delete ledger', 'ar': 'حذف الدفتر'});
+  String get ledgerActions => _t({'fr': 'Actions du cahier', 'en': 'Ledger actions', 'ar': 'إجراءات الدفتر'});
   String confirmDeleteLedger(String name) => _t({'fr': 'Supprimer "$name" ainsi que toutes ses écritures ?', 'en': 'Delete "$name" and all its entries?', 'ar': 'حذف "$name" وجميع قيوده؟'});
   String get myLedgers => _t({'fr': 'Mes cahiers', 'en': 'My ledgers', 'ar': 'دفاتري'});
   String get quickOverview => _t({'fr': 'Aperçu rapide', 'en': 'Quick overview', 'ar': 'نظرة سريعة'});
@@ -308,4 +321,201 @@ class AppLocalizations {
   String get codeValue => _t({'fr': 'Nombre de cahiers', 'en': 'Number of ledgers', 'ar': 'عدد الدفاتر'});
   String get codeGenerated => _t({'fr': 'Code généré avec succès', 'en': 'Code generated successfully', 'ar': 'تم إنشاء الرمز بنجاح'});
   String get codeCopied => _t({'fr': 'Code copié', 'en': 'Code copied', 'ar': 'تم نسخ الرمز'});
+
+  // Carnet chaleureux
+  String get goodMorning => _t({'fr': 'Bonjour', 'en': 'Good morning', 'ar': 'صباح الخير'});
+  String get goodAfternoon => _t({'fr': 'Bon après-midi', 'en': 'Good afternoon', 'ar': 'طاب مساؤك'});
+  String get goodEvening => _t({'fr': 'Bonsoir', 'en': 'Good evening', 'ar': 'مساء الخير'});
+  String get yourNotebook => _t({'fr': 'Votre carnet', 'en': 'Your notebook', 'ar': 'دفترك'});
+  String get library => _t({'fr': 'Bibliothèque', 'en': 'Library', 'ar': 'المكتبة'});
+  String get yourActivity => _t({'fr': 'Votre activité', 'en': 'Your activity', 'ar': 'نشاطك'});
+  String get quickActions => _t({'fr': 'Actions rapides', 'en': 'Quick actions', 'ar': 'إجراءات سريعة'});
+  String get thisMonth => _t({'fr': 'Ce mois', 'en': 'This month', 'ar': 'هذا الشهر'});
+  String get category => _t({'fr': 'Catégorie', 'en': 'Category', 'ar': 'الفئة'});
+  String get expensesByCategory => _t({'fr': 'Dépenses par catégorie', 'en': 'Spending by category', 'ar': 'المصروفات حسب الفئة'});
+  String get searchLedger => _t({'fr': 'Rechercher un cahier…', 'en': 'Search a ledger…', 'ar': 'ابحث عن دفتر…'});
+  String get searchEntry => _t({'fr': 'Rechercher une écriture…', 'en': 'Search an entry…', 'ar': 'ابحث عن قيد…'});
+  String get noSearchResults => _t({'fr': 'Aucun résultat', 'en': 'No results', 'ar': 'لا توجد نتائج'});
+  String get today => _t({'fr': "Aujourd'hui", 'en': 'Today', 'ar': 'اليوم'});
+  String get yesterday => _t({'fr': 'Hier', 'en': 'Yesterday', 'ar': 'أمس'});
+  String get monthlyBudget => _t({'fr': 'Budget mensuel', 'en': 'Monthly budget', 'ar': 'الميزانية الشهرية'});
+  String get updatedToday => _t({'fr': "Mis à jour aujourd'hui", 'en': 'Updated today', 'ar': 'تم التحديث اليوم'});
+  String get allFilter => _t({'fr': 'Tout', 'en': 'All', 'ar': 'الكل'});
+  String get noBudget => _t({'fr': 'Sans budget', 'en': 'No budget', 'ar': 'بدون ميزانية'});
+  String get active => _t({'fr': 'actives', 'en': 'active', 'ar': 'نشطة'});
+  String get never => _t({'fr': 'Jamais', 'en': 'Never', 'ar': 'أبدًا'});
+  String get authTitleLead => _t({'fr': 'Vos cahiers,', 'en': 'Your ledgers,', 'ar': 'دفاترك،'});
+  String get authTitleAccent => _t({'fr': 'toujours en ordre.', 'en': 'always in order.', 'ar': 'دائمًا مرتبة.'});
+  String get authSubtitle => _t({'fr': 'Connectez-vous pour retrouver vos comptes, vos budgets et vos écritures.', 'en': 'Sign in to find your accounts, budgets and entries.', 'ar': 'سجّل الدخول للعثور على حساباتك وميزانياتك وقيودك.'});
+  String get registerSubtitle => _t({'fr': 'Créez un compte pour protéger vos cahiers, budgets et écritures.', 'en': 'Create an account to protect your ledgers, budgets and entries.', 'ar': 'أنشئ حسابًا لحماية دفاترك وميزانياتك وقيودك.'});
+  String get identifierHint => _t({'fr': 'Nom, téléphone ou email', 'en': 'Name, phone or email', 'ar': 'الاسم أو الهاتف أو البريد'});
+  String get localDataNote => _t({'fr': 'Vos données restent sur cet appareil. Aucun compte n’est nécessaire.', 'en': 'Your data stays on this device. No account needed.', 'ar': 'تبقى بياناتك على هذا الجهاز. لا حاجة إلى حساب.'});
+  String get showPassword => _t({'fr': 'Afficher le mot de passe', 'en': 'Show password', 'ar': 'إظهار كلمة المرور'});
+  String get hidePassword => _t({'fr': 'Masquer le mot de passe', 'en': 'Hide password', 'ar': 'إخفاء كلمة المرور'});
+
+  String weekdayName(int weekday) {
+    const fr = [
+      'lundi', 'mardi', 'mercredi', 'jeudi',
+      'vendredi', 'samedi', 'dimanche',
+    ];
+    const en = [
+      'Monday', 'Tuesday', 'Wednesday', 'Thursday',
+      'Friday', 'Saturday', 'Sunday',
+    ];
+    const ar = [
+      'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس',
+      'الجمعة', 'السبت', 'الأحد',
+    ];
+    final list = switch (locale.languageCode) {
+      'en' => en,
+      'ar' => ar,
+      _ => fr,
+    };
+    final index = weekday.clamp(1, 7) - 1;
+    return list[index];
+  }
+
+  String monthName(int month) {
+    const fr = [
+      'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
+      'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre',
+    ];
+    const en = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December',
+    ];
+    const ar = [
+      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر',
+    ];
+    final list = switch (locale.languageCode) {
+      'en' => en,
+      'ar' => ar,
+      _ => fr,
+    };
+    final index = month.clamp(1, 12) - 1;
+    return list[index];
+  }
+
+  String shortMonthName(int month) {
+    const fr = [
+      'janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin',
+      'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.',
+    ];
+    const en = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    ];
+    final list = switch (locale.languageCode) {
+      'ar' => null,
+      'en' => en,
+      _ => fr,
+    };
+    final index = month.clamp(1, 12) - 1;
+    return list?[index] ?? monthName(month);
+  }
+
+  String get lastFiveMonths => _t({
+        'fr': 'Flux des 5 derniers mois',
+        'en': 'Last 5 months',
+        'ar': 'تدفق آخر 5 أشهر',
+      });
+  String get total => _t({'fr': 'Total', 'en': 'Total', 'ar': 'المجموع'});
+  String get chooseOne => _t({'fr': 'Choisir une seule', 'en': 'Choose one', 'ar': 'اختر واحدة'});
+  String get tapToEnterAmount => _t({
+        'fr': 'Touchez pour saisir le montant',
+        'en': 'Tap to enter the amount',
+        'ar': 'اضغط لإدخال المبلغ',
+      });
+  String get repeat => _t({'fr': 'Répéter', 'en': 'Repeat', 'ar': 'تكرار'});
+  String get preview => _t({'fr': 'Aperçu', 'en': 'Preview', 'ar': 'معاينة'});
+  String get yourSpace => _t({'fr': 'Votre espace', 'en': 'Your space', 'ar': 'مساحتك'});
+  String get region => _t({'fr': 'Région', 'en': 'Region', 'ar': 'المنطقة'});
+  String get recurringHint => _t({
+        'fr': 'Retrouvez ici les écritures qui se répètent et gérez leurs échéances.',
+        'en': 'Find repeating entries here and manage their due dates.',
+        'ar': 'اعثر هنا على القيود المتكررة وأدر مواعيدها.',
+      });
+  String get themeHint => _t({
+        'fr': "Choisissez l'ambiance du carnet.",
+        'en': 'Choose the notebook mood.',
+        'ar': 'اختر أجواء الدفتر.',
+      });
+  String get aboutDescription => _t({
+        'fr': 'Votre carnet comptable personnel, simple et chaleureux, '
+            'pour suivre vos revenus et dépenses au quotidien.',
+        'en': 'Your personal accounting notebook, simple and warm, '
+            'to track your income and expenses every day.',
+        'ar': 'دفتر محاسبتك الشخصي، بسيط ودافئ، '
+            'لمتابعة دخلك ومصروفاتك يوميًا.',
+      });
+  String get aboutLocalFirst => _t({
+        'fr': 'Vos données restent sur cet appareil. Aucune connexion '
+            'internet requise pour tenir vos comptes.',
+        'en': 'Your data stays on this device. No internet connection '
+            'is required to keep your books.',
+        'ar': 'تبقى بياناتك على هذا الجهاز. لا حاجة لاتصال بالإنترنت '
+            'لإدارة حساباتك.',
+      });
+  String get coverHint => _t({
+        'fr': 'Choisissez la couverture de votre carnet.',
+        'en': 'Choose your notebook cover.',
+        'ar': 'اختر غلاف دفترك.',
+      });
+  String get noDescription => _t({
+        'fr': 'Aucune description',
+        'en': 'No description',
+        'ar': 'بدون وصف',
+      });
+
+  // Couvertures de cahier
+  String get coverColorTerracotta =>
+      _t({'fr': 'Terracotta', 'en': 'Terracotta', 'ar': 'طيني'});
+  String get coverColorForest =>
+      _t({'fr': 'Forêt', 'en': 'Forest', 'ar': 'أخضر غامق'});
+  String get coverColorOchre =>
+      _t({'fr': 'Ocre', 'en': 'Ochre', 'ar': 'مغرة'});
+  String get coverColorBrick =>
+      _t({'fr': 'Brique', 'en': 'Brick', 'ar': 'طوبي'});
+  String get coverColorPlum =>
+      _t({'fr': 'Prune', 'en': 'Plum', 'ar': 'برقوقي'});
+  String get coverColorSage =>
+      _t({'fr': 'Sauge', 'en': 'Sage', 'ar': 'مريمية'});
+  String get coverColorInk =>
+      _t({'fr': 'Encre', 'en': 'Ink', 'ar': 'حِبري'});
+
+  // Notifications des écritures récurrentes
+  String get recurringIncomeNotification => _t({
+        'fr': 'Revenu récurrent',
+        'en': 'Recurring income',
+        'ar': 'دخل متكرر',
+      });
+  String get recurringExpenseNotification => _t({
+        'fr': 'Dépense récurrente',
+        'en': 'Recurring expense',
+        'ar': 'مصروف متكرر',
+      });
+  String get recurringEntryNotification => _t({
+        'fr': 'Écriture récurrente',
+        'en': 'Recurring entry',
+        'ar': 'قيد متكرر',
+      });
+  String get notificationChannel => recurringEntries;
+  String get notificationChannelDescription => _t({
+        'fr': 'Rappels pour les écritures récurrentes',
+        'en': 'Reminders for recurring entries',
+        'ar': 'تذكيرات بالقيود المتكررة',
+      });
+
+  // Navigation
+  String get navigationError => _t({
+        'fr': 'Erreur de navigation',
+        'en': 'Navigation error',
+        'ar': 'خطأ في التنقل',
+      });
+  String get missingNavigationParams => _t({
+        'fr': 'Paramètre de navigation manquant',
+        'en': 'Missing navigation parameter',
+        'ar': 'معامل التنقل مفقود',
+      });
 }

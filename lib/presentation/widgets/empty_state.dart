@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../../core/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 
 class EmptyState extends StatelessWidget {
@@ -8,6 +10,9 @@ class EmptyState extends StatelessWidget {
   final String? subtitle;
   final double paddingTop;
   final VoidCallback? onRetry;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+  final IconData? actionIcon;
 
   const EmptyState({
     super.key,
@@ -17,53 +22,77 @@ class EmptyState extends StatelessWidget {
     this.subtitle,
     this.paddingTop = 40,
     this.onRetry,
+    this.actionLabel,
+    this.onAction,
+    this.actionIcon,
   });
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
+    final palette = context.palette;
     final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final label = actionLabel ?? (onRetry != null ? l10n.retry : null);
+    final callback = onAction ?? onRetry;
+
     return Padding(
-      padding: EdgeInsets.only(top: paddingTop),
+      padding: EdgeInsets.only(top: paddingTop, left: 24, right: 24),
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              padding: const EdgeInsets.all(20),
+              width: 94,
+              height: 94,
               decoration: BoxDecoration(
-                color: cs.primary.withValues(alpha: 0.08),
-                shape: BoxShape.circle,
+                color: palette.card,
+                borderRadius: BorderRadius.circular(28),
+                border: Border.all(color: palette.rule),
               ),
-              child: Icon(icon, size: iconSize, color: cs.primary.withValues(alpha: 0.4)),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    icon,
+                    size: iconSize.clamp(28, 40),
+                    color: palette.accent,
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    width: 30,
+                    height: 2,
+                    decoration: BoxDecoration(
+                      color: palette.accent.withValues(alpha: 0.45),
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: 20),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: cs.onSurface,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
+              style: text.titleLarge?.copyWith(fontSize: 19),
             ),
             if (subtitle != null) ...[
               const SizedBox(height: 8),
               Text(
                 subtitle!,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: cs.onSurface.withValues(alpha: 0.5),
-                  fontSize: 13,
+                style: text.bodyMedium?.copyWith(
+                  color: palette.ink2,
+                  fontSize: 12.5,
+                  height: 1.5,
                 ),
               ),
             ],
-            if (onRetry != null) ...[
-              const SizedBox(height: 24),
+            if (callback != null && label != null) ...[
+              const SizedBox(height: 22),
               FilledButton.icon(
-                onPressed: onRetry,
-                icon: const Icon(Icons.refresh_rounded, size: 18),
-                label: Text(l10n.retry),
+                onPressed: callback,
+                icon: Icon(actionIcon ?? Icons.add_rounded, size: 18),
+                label: Text(label),
               ),
             ],
           ],

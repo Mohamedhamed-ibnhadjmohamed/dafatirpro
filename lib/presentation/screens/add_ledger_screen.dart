@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/app_theme.dart';
+import '../../core/currency_provider.dart';
 import '../../core/feedback_helper.dart';
+import '../../core/formatters.dart';
 import '../../core/ledger_helpers.dart';
 import '../../core/session_provider.dart';
 import '../../data/models/ledger.dart';
 import '../../data/repositories/ledger_repository.dart';
 import '../../l10n/app_localizations.dart';
+import '../widgets/carnet_ui.dart';
 import '../widgets/dashboard_widgets.dart';
 
 /// Écran de création ou de modification d'un cahier (ledger).
@@ -23,79 +28,32 @@ class AddLedgerScreen extends StatefulWidget {
 /// État interne de l'écran d'ajout/modification d'un cahier.
 class _AddLedgerScreenState extends State<AddLedgerScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _nameCtrl = TextEditingController(); // Contrôle du nom
-  final _descCtrl = TextEditingController(); // Contrôle de la description
-  final _budgetCtrl = TextEditingController(); // Contrôle du budget
+  final _nameCtrl = TextEditingController();
+  final _descCtrl = TextEditingController();
+  final _budgetCtrl = TextEditingController();
   bool _loading = false;
   final _repo = LedgerRepository();
 
-  // Palette de couleurs disponibles pour le cahier
-  final List<Color> _colors = [
-    AppColors.primary,
-    AppColors.secondary,
-    AppColors.success,
-    AppColors.warning,
-    AppColors.danger,
-    Colors.purple,
-    Colors.orange,
-    Colors.teal,
-  ];
-
-  // Liste des icônes disponibles pour le cahier
-  final List<Map<String, dynamic>> _icons = [
-    {'icon': Icons.account_balance_wallet, 'key': 'wallet'},
-    {'icon': Icons.shopping_cart, 'key': 'shopping'},
-    {'icon': Icons.home, 'key': 'home'},
-    {'icon': Icons.directions_car, 'key': 'car'},
-    {'icon': Icons.restaurant, 'key': 'food'},
-    {'icon': Icons.flight, 'key': 'travel'},
-    {'icon': Icons.school, 'key': 'school'},
-    {'icon': Icons.medical_services, 'key': 'health'},
-    {'icon': Icons.sports_esports, 'key': 'games'},
-    {'icon': Icons.work, 'key': 'work'},
-    {'icon': Icons.fitness_center, 'key': 'fitness'},
-    {'icon': Icons.pets, 'key': 'pets'},
-    {'icon': Icons.music_note, 'key': 'music'},
-    {'icon': Icons.shopping_bag, 'key': 'bag'},
-    {'icon': Icons.brush, 'key': 'art'},
-    {'icon': Icons.forest, 'key': 'nature'},
-    {'icon': Icons.coffee, 'key': 'coffee'},
-    {'icon': Icons.water_drop, 'key': 'water'},
-    {'icon': Icons.electric_bolt, 'key': 'energy'},
-    {'icon': Icons.phone_android, 'key': 'mobile'},
-    {'icon': Icons.laptop, 'key': 'tech'},
-    {'icon': Icons.book, 'key': 'book'},
-    {'icon': Icons.child_care, 'key': 'child'},
-    {'icon': Icons.card_giftcard, 'key': 'gift'},
-    {'icon': Icons.local_grocery_store, 'key': 'groceries'},
-    {'icon': Icons.checkroom, 'key': 'clothing'},
-    {'icon': Icons.build, 'key': 'repair'},
-    {'icon': Icons.pending_actions, 'key': 'bills'},
-    {'icon': Icons.savings, 'key': 'savings'},
-    {'icon': Icons.download, 'key': 'salary'},
-    {'icon': Icons.movie, 'key': 'entertainment'},
-    {'icon': Icons.church, 'key': 'religious'},
-    {'icon': Icons.train, 'key': 'transport'},
-    {'icon': Icons.agriculture, 'key': 'agriculture'},
-    {'icon': Icons.real_estate_agent, 'key': 'realestate'},
-    {'icon': Icons.payments, 'key': 'payments'},
-    {'icon': Icons.rocket_launch, 'key': 'investment'},
-    {'icon': Icons.diversity_3, 'key': 'family'},
-    {'icon': Icons.celebration, 'key': 'celebration'},
-    {'icon': Icons.account_balance, 'key': 'bank'},
+  /// Couvertures disponibles, dans la palette chaude du carnet.
+  static const List<Color> _colors = [
+    Color(0xFFB4502A),
+    Color(0xFF2E6B4F),
+    Color(0xFFB07C22),
+    Color(0xFFB04434),
+    Color(0xFF7A5F8A),
+    Color(0xFF4E7A6A),
+    Color(0xFF241F18),
   ];
 
   Color _selectedColor = AppColors.primary;
   String _selectedIcon = 'wallet';
 
-  /// Retourne vrai si on modifie un cahier existant.
   bool get _isEditing => widget.ledger != null;
 
   @override
   void initState() {
     super.initState();
     if (_isEditing) {
-      // Pré-remplir les champs avec les données du cahier existant
       final l = widget.ledger!;
       _nameCtrl.text = l.name;
       _descCtrl.text = l.description ?? '';
@@ -113,6 +71,16 @@ class _AddLedgerScreenState extends State<AddLedgerScreen> {
     super.dispose();
   }
 
+  double? get _budgetValue {
+    final raw = _budgetCtrl.text.trim();
+    if (raw.isEmpty) return null;
+    final cleaned = raw
+        .replaceAll(' ', '')
+        .replaceAll('\u00A0', '')
+        .replaceAll(',', '.');
+    return double.tryParse(cleaned)?.abs();
+  }
+
   /// Sauvegarde le cahier (création ou mise à jour) en base de données.
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
@@ -120,12 +88,11 @@ class _AddLedgerScreenState extends State<AddLedgerScreen> {
     setState(() => _loading = true);
     try {
       if (_isEditing) {
-        // Mise à jour d'un cahier existant
         final l = widget.ledger!;
         final updated = l.copyWith(
           name: _nameCtrl.text.trim(),
           description: _descCtrl.text.trim(),
-          budget: double.tryParse(_budgetCtrl.text.replaceAll(',', '.'))?.abs(),
+          budget: _budgetValue,
           color: _selectedColor.toARGB32().toString(),
           icon: _selectedIcon,
           updatedAt: DateTime.now(),
@@ -134,7 +101,6 @@ class _AddLedgerScreenState extends State<AddLedgerScreen> {
         if (!mounted) return;
         showSuccess(context, l10n.ledgerUpdated);
       } else {
-        // Création d'un nouveau cahier
         final userId = context.read<SessionProvider>().currentUserId ?? 1;
         final ledger = Ledger(
           userId: userId,
@@ -143,13 +109,13 @@ class _AddLedgerScreenState extends State<AddLedgerScreen> {
           color: _selectedColor.toARGB32().toString(),
           icon: _selectedIcon,
           createdAt: DateTime.now(),
-          budget: double.tryParse(_budgetCtrl.text.replaceAll(',', '.'))?.abs(),
+          budget: _budgetValue,
         );
         await _repo.insertLedger(ledger);
         if (!mounted) return;
         showSuccess(context, l10n.ledgerCreated);
       }
-      Navigator.pop(context, true);
+      if (mounted) Navigator.pop(context, true);
     } catch (e) {
       if (!mounted) return;
       showError(context, l10n.genericError(e));
@@ -158,170 +124,338 @@ class _AddLedgerScreenState extends State<AddLedgerScreen> {
     }
   }
 
+  IconData get _previewIcon =>
+      ledgerIconMap[_selectedIcon] ?? Icons.menu_book_outlined;
+
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final l10n = AppLocalizations.of(context);
+    final currency = context.watch<CurrencyProvider>().symbol;
+
     return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: palette.paper,
       appBar: AppBar(
-        title: Text(_isEditing ? l10n.editLedger : l10n.newLedger),
+        toolbarHeight: 64,
+        centerTitle: true,
         leading: IconButton(
-          icon: const Icon(Icons.close),
+          icon: const Icon(Icons.close_rounded),
           onPressed: () => Navigator.pop(context),
         ),
+        title: Text(_isEditing ? l10n.editLedger : l10n.newLedger),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: Container(
-                  height: 80,
-                  width: 80,
-                  decoration: BoxDecoration(
-                    color: _selectedColor.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: _selectedColor),
-                  ),
-                  child: Icon(
-                    _icons
-                        .firstWhere(
-                          (e) => e['key'] == _selectedIcon,
-                          orElse: () => const {'key': 'book', 'icon': Icons.book_outlined},
-                        )['icon'],
-                    color: _selectedColor,
-                    size: 40,
-                  ),
+      body: Form(
+        key: _formKey,
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 760),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+              children: [
+                Text(
+                  l10n.preview.toUpperCase(),
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                        color: palette.ink3,
+                        fontSize: 10,
+                        letterSpacing: 1.2,
+                      ),
                 ),
-              ),
-              const SizedBox(height: 24),
-              AppTextField(
-                label: l10n.ledgerName,
-                controller: _nameCtrl,
-                prefixIcon: Icons.book_outlined,
-                validator: (v) =>
-                    v == null || v.isEmpty ? l10n.nameRequired : null,
-              ),
-              const SizedBox(height: 14),
-              AppTextField(
-                label: l10n.ledgerDesc,
-                controller: _descCtrl,
-                prefixIcon: Icons.notes,
-              ),
-              const SizedBox(height: 14),
-              AppTextField(
-                label: l10n.budgetOptional,
-                controller: _budgetCtrl,
-                keyboardType: TextInputType.numberWithOptions(decimal: true),
-                prefixIcon: Icons.monetization_on_outlined,
-              ),
-              const SizedBox(height: 24),
-              _buildColorPicker(),
-              const SizedBox(height: 24),
-              _buildIconPicker(),
-              const SizedBox(height: 36),
-              PrimaryButton(
-                label: _isEditing ? l10n.saveChanges : l10n.createLedger,
-                onPressed: _save,
-                isLoading: _loading,
-              ),
-            ],
+                const SizedBox(height: 7),
+                _buildPreview(l10n, currency),
+                const SizedBox(height: 20),
+                AppTextField(
+                  label: l10n.ledgerName,
+                  controller: _nameCtrl,
+                  prefixIcon: Icons.menu_book_outlined,
+                  textInputAction: TextInputAction.next,
+                  onChanged: (_) => setState(() {}),
+                  validator: (v) =>
+                      v == null || v.trim().isEmpty ? l10n.nameRequired : null,
+                ),
+                const SizedBox(height: 13),
+                AppTextField(
+                  label: l10n.ledgerDesc,
+                  controller: _descCtrl,
+                  prefixIcon: Icons.notes_rounded,
+                  textInputAction: TextInputAction.next,
+                  onChanged: (_) => setState(() {}),
+                ),
+                const SizedBox(height: 13),
+                AppTextField(
+                  label: l10n.budgetOptional,
+                  controller: _budgetCtrl,
+                  keyboardType:
+                      const TextInputType.numberWithOptions(decimal: true),
+                  prefixIcon: Icons.savings_outlined,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[0-9.,\s]')),
+                  ],
+                  onChanged: (_) => setState(() {}),
+                  validator: (v) {
+                    if (v == null || v.trim().isEmpty) return null;
+                    if (_budgetValue == null) return l10n.invalidAmount;
+                    return null;
+                  },
+                ),
+                const SizedBox(height: 24),
+                _buildColorPicker(l10n),
+                const SizedBox(height: 24),
+                _buildIconPicker(l10n),
+              ],
+            ),
+          ),
+        ),
+      ),
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          color: palette.card,
+          border: Border(top: BorderSide(color: palette.rule)),
+        ),
+        child: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
+            child: PrimaryButton(
+              label: _isEditing ? l10n.saveChanges : l10n.createLedger,
+              onPressed: _save,
+              isLoading: _loading,
+              icon: Icons.check_rounded,
+            ),
           ),
         ),
       ),
     );
   }
 
-  Widget _buildColorPicker() {
-    final cs = Theme.of(context).colorScheme;
-    final l10n = AppLocalizations.of(context);
+  Widget _buildPreview(AppLocalizations l10n, String currency) {
+    final palette = context.palette;
+    final name = _nameCtrl.text.trim();
+    final description = _descCtrl.text.trim();
+
+    return CarnetCard(
+      padding: EdgeInsets.zero,
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(width: 5, color: _selectedColor),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+                child: Row(
+                  children: [
+                    IconBadge(
+                      icon: _previewIcon,
+                      color: _selectedColor,
+                      size: 46,
+                      iconSize: 22,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            name.isEmpty ? l10n.ledgerName : name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleSmall
+                                ?.copyWith(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            description.isEmpty ? l10n.coverHint : description,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(
+                                  color: palette.ink3,
+                                  fontSize: 10.5,
+                                ),
+                          ),
+                          const SizedBox(height: 7),
+                          Row(
+                            children: [
+                              Icon(
+                                Icons.savings_outlined,
+                                size: 12,
+                                color: palette.ink3,
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                _budgetValue == null
+                                    ? l10n.noBudget
+                                    : '${l10n.budget} ${moneyWithCurrency(_budgetValue!, currency)}',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .labelSmall
+                                    ?.copyWith(
+                                      color: palette.ink3,
+                                      fontSize: 10,
+                                      letterSpacing: 0,
+                                    ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      formatMoney(0),
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                            color: palette.ink3,
+                            fontSize: 12,
+                          ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildColorPicker(AppLocalizations l10n) {
+    final palette = context.palette;
+    final labels = [
+      l10n.coverColorTerracotta,
+      l10n.coverColorForest,
+      l10n.coverColorOchre,
+      l10n.coverColorBrick,
+      l10n.coverColorPlum,
+      l10n.coverColorSage,
+      l10n.coverColorInk,
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l10n.color,
-          style: TextStyle(
-            color: cs.onSurface.withValues(alpha: 0.7),
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
+        Text(l10n.color, style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 10),
         Wrap(
-          spacing: 12,
-          runSpacing: 8,
-          children: _colors.map((c) {
-            final selected = _selectedColor == c;
-            return GestureDetector(
-              onTap: () => setState(() => _selectedColor = c),
-              child: Container(
-                height: 36,
-                width: 36,
-                decoration: BoxDecoration(
-                  color: c,
-                  shape: BoxShape.circle,
-                  border: selected
-                      ? Border.all(color: cs.onSurface, width: 3)
-                      : null,
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (var i = 0; i < _colors.length; i++)
+              Semantics(
+                selected: _selectedColor == _colors[i],
+                button: true,
+                label: labels[i],
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    setState(() => _selectedColor = _colors[i]);
+                  },
+                  child: SizedBox(
+                    width: 48,
+                    height: 48,
+                    child: Center(
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 150),
+                        width: 38,
+                        height: 38,
+                        decoration: BoxDecoration(
+                          color: _colors[i],
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: _selectedColor == _colors[i]
+                                ? palette.ink
+                                : palette.card,
+                            width: _selectedColor == _colors[i] ? 3 : 2,
+                          ),
+                          boxShadow: _selectedColor == _colors[i]
+                              ? [
+                                  BoxShadow(
+                                    color: palette.ink.withValues(alpha: 0.18),
+                                    blurRadius: 0,
+                                    spreadRadius: 2,
+                                  ),
+                                ]
+                              : null,
+                        ),
+                        child: _selectedColor == _colors[i]
+                            ? Icon(
+                                Icons.check_rounded,
+                                color: palette.onAccent,
+                                size: 18,
+                              )
+                            : null,
+                      ),
+                    ),
+                  ),
                 ),
-                child: selected
-                    ? Icon(Icons.check, color: cs.onSurface, size: 18)
-                    : null,
               ),
-            );
-          }).toList(),
+          ],
         ),
       ],
     );
   }
 
-  Widget _buildIconPicker() {
-    final cs = Theme.of(context).colorScheme;
-    final l10n = AppLocalizations.of(context);
+  Widget _buildIconPicker(AppLocalizations l10n) {
+    final palette = context.palette;
+    final entries = ledgerIconMap.entries.toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l10n.icon,
-          style: TextStyle(
-            color: cs.onSurface.withValues(alpha: 0.7),
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
+        Text(l10n.icon, style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 10),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: _icons.map((item) {
-            final selected = _selectedIcon == item['key'];
-            return GestureDetector(
-              onTap: () => setState(() => _selectedIcon = item['key']),
-              child: Container(
-                height: 50,
-                width: 50,
-                decoration: BoxDecoration(
-                  color: selected
-                      ? _selectedColor.withValues(alpha: 0.3)
-                      : cs.surface,
-                  borderRadius: BorderRadius.circular(12),
-                  border: selected
-                      ? Border.all(color: _selectedColor, width: 2)
-                      : null,
-                ),
-                child: Icon(
-                  item['icon'],
-                  color: selected
-                      ? _selectedColor
-                      : cs.onSurface.withValues(alpha: 0.54),
-                  size: 24,
-                ),
-              ),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            const gap = 7.0;
+            final count = constraints.maxWidth > 550 ? 10 : 7;
+            final tileWidth =
+                (constraints.maxWidth - gap * (count - 1)) / count;
+            return Wrap(
+              spacing: gap,
+              runSpacing: gap,
+              children: entries.map((entry) {
+                final selected = _selectedIcon == entry.key;
+                return Semantics(
+                  selected: selected,
+                  button: true,
+                  label: entry.key,
+                  child: SizedBox(
+                    width: tileWidth,
+                    height: tileWidth,
+                    child: Material(
+                      color: selected
+                          ? _selectedColor.withValues(alpha: 0.14)
+                          : palette.card,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        side: BorderSide(
+                          color: selected ? _selectedColor : palette.rule,
+                        ),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: () {
+                          HapticFeedback.selectionClick();
+                          setState(() => _selectedIcon = entry.key);
+                        },
+                        child: Icon(
+                          entry.value,
+                          size: tileWidth * 0.45,
+                          color: selected ? _selectedColor : palette.ink2,
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              }).toList(),
             );
-          }).toList(),
+          },
         ),
       ],
     );

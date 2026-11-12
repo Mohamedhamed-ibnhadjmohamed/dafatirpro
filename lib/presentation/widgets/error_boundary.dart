@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+
 import '../../core/app_theme.dart';
+import '../../l10n/app_localizations.dart';
+import 'carnet_ui.dart';
 
 /// Widget qui capture les erreurs de build dans son sous-arbre.
 /// Affiche une UI de secours au lieu de laisser l'application planter.
@@ -50,27 +53,36 @@ class _ErrorBoundaryState extends State<ErrorBoundary> {
   }
 
   Widget _defaultFallback(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
+    final palette = context.palette;
+    final l10n = AppLocalizations.of(context);
     return Material(
-      child: Container(
-        color: cs.surface,
-        child: Center(
+      color: palette.paper,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 360),
           child: Padding(
             padding: const EdgeInsets.all(32),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.error_outline, size: 64, color: AppColors.danger),
-                const SizedBox(height: 16),
+                IconBadge(
+                  icon: Icons.error_outline_rounded,
+                  color: palette.brick,
+                  size: 64,
+                  iconSize: 30,
+                ),
+                const SizedBox(height: 18),
                 Text(
-                  'Une erreur inattendue est survenue',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: cs.onSurface),
+                  l10n.unexpectedError,
+                  style: Theme.of(context).textTheme.titleLarge,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Veuillez redémarrer l\'application',
-                  style: TextStyle(color: cs.onSurface.withValues(alpha: 0.6)),
+                  l10n.restartApp,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: palette.ink3,
+                      ),
                   textAlign: TextAlign.center,
                 ),
               ],

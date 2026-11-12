@@ -1,0 +1,3226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dafatir — direction visuelle · Carnet chaleureux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DAFATIR — MAQUETTE DE DIRECTION ARTISTIQUE
+   Carnet comptable chaleureux · mobile-first
+   ============================================================ */
+
+* { box-sizing: border-box; }
+
+html {
+  --page: #ece2d1;
+  --page-deep: #e2d5bf;
+  --serif: 'Fraunces', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #241f18;
+  font-family: var(--sans);
+  background-color: var(--page);
+  background-image:
+    radial-gradient(1100px 520px at 50% -8%, #faf5eb 0%, rgba(250, 245, 235, 0) 68%),
+    repeating-linear-gradient(90deg, rgba(84, 68, 44, .035) 0 1px, transparent 1px 72px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- En-tête de la planche ---------- */
+
+.planche {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 64px 40px 8px;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #5f5445;
+}
+
+.kicker::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: #b4502a;
+}
+
+.planche h1 {
+  margin: 18px 0 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: .98;
+  letter-spacing: -.035em;
+  color: #241f18;
+  max-width: 800px;
+}
+
+.planche h1 em {
+  font-style: italic;
+  color: #b4502a;
+}
+
+.lede {
+  max-width: 640px;
+  margin: 20px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #6b5f4f;
+}
+
+.lede strong { color: #241f18; font-weight: 700; }
+
+/* ---------- Jetons de design ---------- */
+
+.tokens {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.token-card {
+  background: #fffbf3;
+  border: 1px solid #ded1bb;
+  border-radius: 20px;
+  padding: 22px 24px;
+}
+
+.token-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: #6f6556;
+  margin: 0 0 16px;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 24px;
+}
+
+.swatch { display: flex; align-items: center; gap: 10px; }
+
+.swatch i {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(36, 31, 24, .14);
+  display: block;
+}
+
+.swatch b { display: block; font-size: 12px; font-weight: 800; }
+.swatch span { display: block; font-family: var(--mono); font-size: 11px; color: #6f6556; margin-top: 2px; }
+
+.type-spec {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+}
+
+.type-spec .serif-sample {
+  font-family: var(--serif);
+  font-size: 58px;
+  font-weight: 500;
+  line-height: .9;
+  letter-spacing: -.04em;
+}
+
+.type-spec .sans-sample {
+  font-family: var(--sans);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: .9;
+  letter-spacing: -.03em;
+}
+
+.type-spec small {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #6f6556;
+}
+
+.principles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.principles span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid #ded1bb;
+  border-radius: 99px;
+  background: #f5eee1;
+  font-size: 12px;
+  font-weight: 700;
+  color: #5e5648;
+}
+
+.principles span::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b4502a;
+}
+
+/* ---------- Galerie ---------- */
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 52px 44px;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 56px 32px 72px;
+}
+
+.device-wrap { width: 390px; max-width: 100%; }
+
+.device {
+  width: 390px;
+  height: 844px;
+  max-width: 100%;
+  padding: 9px;
+  border-radius: 54px;
+  background: linear-gradient(155deg, #443c31 0%, #241f18 38%, #15120e 100%);
+  box-shadow:
+    0 50px 90px -46px rgba(36, 31, 24, .62),
+    0 18px 32px -24px rgba(36, 31, 24, .45),
+    inset 0 0 0 1px rgba(255, 255, 255, .09);
+}
+
+.caption {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 20px 4px 0;
+}
+
+.caption .num {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #b4502a;
+  letter-spacing: .06em;
+}
+
+.caption h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: #241f18;
+}
+
+.device-wrap > p {
+  margin: 6px 4px 0 30px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #5f5445;
+}
+
+/* ---------- Le téléphone ---------- */
+
+.phone {
+  /* Carnet clair */
+  --paper: #f7f1e6;
+  --paper-deep: #efe6d5;
+  --card: #fffbf3;
+  --ink: #241f18;
+  --ink-2: #5e5648;
+  --ink-3: #6f6556;
+  --rule: #e2d7c4;
+  --rule-strong: #d2c2a9;
+  --rule-faint: rgba(36, 31, 24, .045);
+  --accent: #b4502a;
+  --accent-ink: #8f3a1b;
+  --accent-soft: #f4ded2;
+  --forest: #2e6b4f;
+  --forest-soft: #e2ede6;
+  --brick: #b04434;
+  --brick-soft: #f7e2dc;
+  --ochre: #b07c22;
+  --ochre-soft: #f7ecd4;
+  --shadow-card: 0 1px 0 rgba(36, 31, 24, .03);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 45px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+.phone.dark {
+  /* Carnet sombre, chaud */
+  --paper: #17140f;
+  --paper-deep: #201b14;
+  --card: #211c15;
+  --ink: #f4ecdd;
+  --ink-2: #bcb19e;
+  --ink-3: #9d937f;
+  --rule: #352d22;
+  --rule-strong: #473b2c;
+  --rule-faint: rgba(244, 236, 221, .038);
+  --accent: #e28b60;
+  --accent-ink: #f2a983;
+  --accent-soft: #3a2419;
+  --forest: #7fbe9b;
+  --forest-soft: #1e3228;
+  --brick: #e28b7a;
+  --brick-soft: #3a211d;
+  --ochre: #ddb06a;
+  --ochre-soft: #352914;
+  --shadow-card: 0 1px 0 rgba(0, 0, 0, .18);
+}
+
+/* Barre d'état */
+
+.status {
+  position: relative;
+  z-index: 6;
+  flex: 0 0 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 26px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .01em;
+  color: var(--ink);
+}
+
+.status .status-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink);
+}
+
+.status .status-icons svg { display: block; }
+
+.island {
+  position: absolute;
+  z-index: 7;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 104px;
+  height: 25px;
+  border-radius: 99px;
+  background: #0c0a07;
+}
+
+/* Corps */
+
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 2px 22px 0;
+  overflow: hidden;
+}
+
+.body.flush { padding-left: 0; padding-right: 0; }
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 24px;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
+}
+
+.scroll::-webkit-scrollbar, .auth::-webkit-scrollbar { display: none; }
+
+/* Typographie dans l'app */
+
+.eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.screen-title {
+  margin: 4px 0 0;
+  font-family: var(--serif);
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -.028em;
+  color: var(--ink);
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -.012em;
+  color: var(--ink);
+}
+
+.sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.big-num {
+  font-family: var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.035em;
+}
+
+.ic { width: 20px; height: 20px; display: block; flex: 0 0 auto; }
+
+/* Boutons ronds */
+
+.icon-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  color: var(--ink-2);
+  font-family: inherit;
+  box-shadow: var(--shadow-card);
+}
+
+.icon-btn .ic { width: 19px; height: 19px; }
+.icon-btn.sm { width: 44px; height: 44px; flex-basis: 44px; }
+.icon-btn.sm .ic { width: 17px; height: 17px; }
+
+.badge-dot::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--card);
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--ochre-soft);
+  color: var(--accent-ink);
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+/* En-tête d'écran */
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0 13px;
+}
+
+.topbar .top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar.center {
+  align-items: center;
+  padding-bottom: 14px;
+}
+
+.topbar.center .top-title {
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+}
+
+.topbar.center .top-title h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar.center .top-title p {
+  margin: 2px 0 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* Carte de solde */
+
+.balance {
+  position: relative;
+  padding: 18px 18px 0 22px;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.balance::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  bottom: 20px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+
+.balance::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 18px;
+  bottom: 54px;
+  height: 46px;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 15px, var(--rule-faint) 15px 16px);
+  pointer-events: none;
+  opacity: .8;
+}
+
+.balance > * { position: relative; z-index: 1; }
+
+.balance-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.balance-head .eyebrow { color: var(--ink-3); }
+
+.eye {
+  width: 40px;
+  height: 40px;
+  margin: -6px -8px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  border: 0;
+  padding: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink-3);
+}
+
+.eye .ic { width: 18px; height: 18px; }
+
+.balance-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.balance-amount b {
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.balance-amount span {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-2);
+}
+
+.trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: var(--forest-soft);
+  color: var(--forest);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.trend .ic { width: 12px; height: 12px; }
+
+.balance-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 11px 0 13px;
+  border-top: 1px solid var(--rule);
+}
+
+.metric { display: flex; align-items: center; gap: 9px; min-width: 0; }
+
+.metric + .metric {
+  padding-left: 12px;
+  border-left: 1px solid var(--rule);
+}
+
+.metric-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+
+.metric-icon .ic { width: 15px; height: 15px; }
+.metric-icon.in { background: var(--forest-soft); color: var(--forest); }
+.metric-icon.out { background: var(--brick-soft); color: var(--brick); }
+
+.metric small {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.metric b {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Actions rapides */
+
+.quick {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr 1fr;
+  gap: 9px;
+  margin: 13px 0 17px;
+}
+
+.q {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 7px;
+  min-height: 68px;
+  padding: 0 13px;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink-2);
+  font-family: inherit;
+  text-align: left;
+  box-shadow: var(--shadow-card);
+}
+
+.q .qicon {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--paper-deep);
+  color: var(--accent);
+}
+
+.q .qicon .ic { width: 16px; height: 16px; }
+
+.q span {
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.005em;
+}
+
+.q.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff8ef;
+}
+
+.q.primary .qicon {
+  background: rgba(255, 255, 255, .17);
+  color: #fff8ef;
+}
+
+.phone.dark .q.primary { color: #1b120c; }
+.phone.dark .q.primary .qicon { background: rgba(27, 18, 12, .18); color: #1b120c; }
+
+/* Sections */
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  border: 0;
+  padding: 8px 0 8px 8px;
+  margin: -8px 0;
+  background: none;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.link .ic { width: 14px; height: 14px; }
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 21px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--paper-deep);
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Cartes de cahiers */
+
+.ledger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 71px;
+  margin-bottom: 8px;
+  padding: 11px 13px 11px 15px;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.ledger::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15px;
+  bottom: 15px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--c);
+}
+
+.ledger-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--cs);
+  color: var(--c);
+}
+
+.ledger-icon .ic { width: 19px; height: 19px; }
+
+.ledger-main { flex: 1; min-width: 0; }
+
+.ledger-main h4 {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+
+.ledger-main p {
+  margin: 2px 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.progress {
+  height: 3px;
+  margin-top: 7px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--paper-deep);
+}
+
+.progress.warn i { background: var(--brick); }
+
+.progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--c);
+}
+
+.ledger-amt {
+  flex: 0 0 auto;
+  margin-left: 4px;
+  text-align: right;
+}
+
+.ledger-amt b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+
+.ledger-amt b.pos { color: var(--forest); }
+.ledger-amt b.neg { color: var(--brick); }
+
+.ledger-amt small {
+  display: block;
+  margin-top: 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--ink-3);
+}
+
+/* Écritures */
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.entry:last-child { border-bottom: 0; }
+
+.entry-icon {
+  width: 35px;
+  height: 35px;
+  flex: 0 0 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+}
+
+.entry-icon .ic { width: 17px; height: 17px; }
+
+.entry-main { flex: 1; min-width: 0; }
+
+.entry-main h5 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -.005em;
+  color: var(--ink);
+}
+
+.entry-main h5 .ic { width: 11px; height: 11px; color: var(--ink-3); }
+
+.entry-main p {
+  margin: 2px 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.entry-amt {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.01em;
+}
+
+.entry-amt.in { color: var(--forest); }
+.entry-amt.out { color: var(--brick); }
+
+.group-label {
+  margin: 13px 0 2px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* Recherche et filtres */
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 46px;
+  padding: 0 13px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: var(--shadow-card);
+}
+
+.search .ic { width: 17px; height: 17px; }
+.search span { flex: 1; }
+
+.filter-btn {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink-2);
+  box-shadow: var(--shadow-card);
+}
+
+.filter-btn .ic { width: 18px; height: 18px; }
+.filter-btn.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+.chips {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  background: var(--card);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.chip .ic { width: 13px; height: 13px; }
+
+.chip.on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Navigation basse */
+
+.tabbar {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: start;
+  padding: 7px 10px 19px;
+  border-top: 1px solid var(--rule);
+  background: var(--card);
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 50px;
+  padding: 3px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tab .ic { width: 22px; height: 22px; }
+.tab.on { color: var(--accent); }
+
+.tab.on::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* Boutons principaux */
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 52px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+
+.btn .ic { width: 18px; height: 18px; }
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff8ef;
+  box-shadow: 0 10px 20px -16px rgba(180, 80, 42, .8);
+}
+
+.phone.dark .btn.primary { color: #1b120c; }
+
+.btn.ghost {
+  border-color: var(--rule-strong);
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn.small { height: 48px; font-size: 12px; border-radius: 13px; }
+
+.bottom-bar {
+  flex: 0 0 auto;
+  padding: 12px 22px 20px;
+  border-top: 1px solid var(--rule);
+  background: var(--card);
+}
+
+/* ---------- Écran Connexion ---------- */
+
+.auth { padding: 4px 26px 0; overflow-y: auto; scrollbar-width: none; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand svg { width: 42px; height: 42px; flex: 0 0 42px; }
+
+.brand-name {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.brand-name em {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: .12em;
+  transform: translateY(-2px);
+}
+
+.auth h1 {
+  margin: 30px 0 0;
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -.04em;
+  color: var(--ink);
+}
+
+.auth h1 em { font-style: italic; color: var(--accent); }
+
+.auth .sub { max-width: 290px; font-size: 12px; }
+
+.auth .rule {
+  height: 1px;
+  margin: 22px 0 20px;
+  background: var(--rule);
+}
+
+.field { margin-bottom: 13px; }
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 14px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink-3);
+  font-size: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.input .ic { width: 17px; height: 17px; }
+.input input.value { min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; font: inherit; font-weight: 600; }
+.input input.value::placeholder { color: var(--ink-3); font-weight: 500; }
+.input:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.input .value { flex: 1; color: var(--ink); font-weight: 600; }
+.input.placeholder .value { color: var(--ink-3); font-weight: 500; }
+
+.auth .btn.primary { margin-top: 6px; }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 17px 0;
+  color: var(--ink-3);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.auth-foot {
+  margin-top: 16px;
+  padding-bottom: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.auth-foot b { color: var(--accent); font-weight: 800; }
+
+.local-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 0 2px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+.local-note .ic { width: 13px; height: 13px; margin-top: 1px; color: var(--forest); }
+
+/* ---------- Écran Détail ---------- */
+
+.ledger-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 15px 16px 14px 19px;
+  border: 1px solid var(--rule);
+  border-radius: 19px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.ledger-hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--c);
+}
+
+.hero-top { display: flex; align-items: center; gap: 11px; }
+
+.hero-top h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+
+.hero-top p {
+  margin: 2px 0 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.hero-amount {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 13px;
+}
+
+.hero-amount b {
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -.035em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.hero-amount b.neg { color: var(--brick); }
+
+.hero-amount span {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-3);
+}
+
+.hero-metrics {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 9px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.hero-metrics b { font-variant-numeric: tabular-nums; }
+.hero-metrics .in { color: var(--forest); }
+.hero-metrics .out { color: var(--brick); }
+
+.budget-line { margin-top: 11px; }
+
+.budget-line .top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.budget-line .top b { color: var(--ink-2); }
+.budget-line .top b.warn { color: var(--brick); }
+
+/* ---------- Écran Analyses ---------- */
+
+.month-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+  padding: 0 4px;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  background: var(--card);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-2);
+}
+
+.month-switch .ic { width: 14px; height: 14px; color: var(--ink-3); }
+
+.summary {
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.summary .net {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.summary .net b {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.summary .net b span { font-family: var(--sans); font-size: 12px; font-weight: 800; color: var(--ink-3); }
+
+.summary .net .trend { margin: 0; }
+
+.summary-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+
+.summary-split .metric { gap: 7px; }
+.summary-split .metric + .metric { padding-left: 14px; }
+.summary-split .metric b { font-size: 12px; }
+
+.chart-card {
+  margin-top: 11px;
+  padding: 13px 15px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.chart-head .section-title { font-size: 14px; }
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.legend i {
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border-radius: 2px;
+  display: inline-block;
+  vertical-align: 1px;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  height: 84px;
+  padding: 0 3px;
+  background-image: repeating-linear-gradient(to bottom, var(--rule-faint) 0 1px, transparent 1px 23px);
+}
+
+.week {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  height: 100%;
+}
+
+.week .pair {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+}
+
+.week .pair i {
+  width: 8px;
+  min-height: 3px;
+  border-radius: 3px 3px 1px 1px;
+}
+
+.week .pair .inc { background: var(--forest); }
+.week .pair .exp { background: var(--brick); opacity: .82; }
+
+.week span {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.donut-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 11px;
+  padding: 13px 15px;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.donut {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  flex: 0 0 88px;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) 0 34%, var(--ochre) 34% 57%, var(--forest) 57% 72%, var(--brick) 72% 86%, var(--ink-3) 86% 100%);
+}
+
+.donut::after {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border-radius: 50%;
+  background: var(--card);
+}
+
+.donut .center {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  text-align: center;
+}
+
+.donut .center b {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.donut .center span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.cat-list { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+
+.cat { display: flex; align-items: center; gap: 7px; font-size: 11px; }
+
+.cat i { width: 6px; height: 6px; flex: 0 0 6px; border-radius: 2px; }
+.cat span { flex: 1; font-weight: 700; color: var(--ink-2); }
+.cat b { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); }
+.cat small { font-weight: 700; color: var(--ink-3); width: 27px; text-align: right; }
+
+/* ---------- Écran Nouvelle écriture ---------- */
+
+.form-body { padding: 0 22px; }
+
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 16px;
+  background: var(--paper-deep);
+}
+
+.seg button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 48px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink-3);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.seg button .ic { width: 16px; height: 16px; }
+
+.seg button.on {
+  border-color: var(--rule);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(36, 31, 24, .06);
+}
+
+.seg button.on.expense { color: var(--brick); }
+.seg button.on.income { color: var(--forest); }
+
+.amount-box {
+  margin-top: 13px;
+  padding: 15px 17px 13px;
+  border: 1px solid var(--rule);
+  border-radius: 19px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.amount-box .label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.amount-input {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.amount-input b {
+  font-family: var(--serif);
+  font-size: 43px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--brick);
+}
+
+.amount-input span {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-3);
+}
+
+.amount-box .kind { color: var(--brick); }
+.phone.income .amount-box .kind, .phone.income .amount-input b { color: var(--forest); }
+
+.amount-box .hint {
+  display: block;
+  margin-top: 1px;
+  font-size: 10.5px;
+  color: var(--ink-3);
+}
+
+.cat-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 15px 0 8px;
+}
+
+.cat-title .section-title { font-size: 14px; }
+.cat-title span { font-size: 10.5px; font-weight: 700; color: var(--ink-3); }
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.cat-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  height: 58px;
+  padding: 0 10px;
+  border: 1px solid var(--rule);
+  border-radius: 13px;
+  background: var(--card);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.cat-tile .ic { width: 17px; height: 17px; }
+.cat-tile.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+
+.cat-tile.on::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: inset 0 0 0 3px var(--accent-soft);
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 13px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.field-row .lead {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--paper-deep);
+  color: var(--ink-2);
+}
+
+.field-row .lead .ic { width: 15px; height: 15px; }
+.field-row .text { flex: 1; min-width: 0; }
+.field-row .text small {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.field-row .text b { display: block; margin-top: 1px; font-size: 12px; font-weight: 700; color: var(--ink); }
+.field-row .ic.chev { width: 15px; height: 15px; color: var(--ink-3); }
+
+.switch {
+  position: relative;
+  width: 42px;
+  height: 25px;
+  flex: 0 0 42px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--rule-strong);
+  padding: 0;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(36, 31, 24, .18);
+}
+
+.switch.on { background: var(--accent); }
+.switch.on::after { left: auto; right: 3px; }
+
+/* ---------- Écran Profil ---------- */
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.profile-avatar {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--ochre-soft);
+  color: var(--accent-ink);
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.profile-main { flex: 1; min-width: 0; }
+
+.profile-main h3 {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+
+.profile-main p {
+  margin: 2px 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.soft-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  padding: 3px 7px;
+  border-radius: 99px;
+  background: var(--forest-soft);
+  color: var(--forest);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.soft-badge .ic { width: 10px; height: 10px; }
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 11px;
+  padding: 12px 13px;
+  border: 1px solid var(--rule);
+  border-radius: 15px;
+  background: var(--ochre-soft);
+  color: var(--ink-2);
+}
+
+.banner .ic { width: 16px; height: 16px; flex: 0 0 16px; margin-top: 1px; color: var(--ochre); }
+.banner .banner-text { flex: 1; }
+.banner b { display: block; font-size: 11.5px; font-weight: 800; color: var(--ink); }
+.banner p { margin: 2px 0 0; font-size: 11px; line-height: 1.4; }
+.banner button {
+  flex: 0 0 auto;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--accent-ink);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.group {
+  margin-top: 11px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 54px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.row:last-child { border-bottom: 0; }
+
+.row .lead {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--paper-deep);
+  color: var(--ink-2);
+}
+
+.row .lead .ic { width: 16px; height: 16px; }
+.row .lead.ochre { background: var(--ochre-soft); color: var(--ochre); }
+.row .lead.accent { background: var(--accent-soft); color: var(--accent-ink); }
+.row .lead.forest { background: var(--forest-soft); color: var(--forest); }
+.row .lead.brick { background: var(--brick-soft); color: var(--brick); }
+
+.row .label { flex: 1; min-width: 0; font-size: 12px; font-weight: 800; color: var(--ink); }
+.row .label small { display: block; margin-top: 1px; font-size: 10.5px; font-weight: 600; color: var(--ink-3); }
+.row .value { font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+.row .ic.chev { width: 15px; height: 15px; color: var(--ink-3); }
+.row.danger .label { color: var(--brick); }
+
+.section-caption {
+  margin: 17px 2px 7px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ---------- Interactions & accessibilité (v2) ---------- */
+
+.phone button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.phone button:focus-visible, .phone .input input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.phone .input input:focus-visible { outline: 0; }
+.chip, .cat-tile, .switch, .btn, .q, .seg button, .tab, .eye { transition: background-color .15s, border-color .15s, color .15s, transform .12s; }
+.btn:active, .q:active, .cat-tile:active, .chip:active { transform: scale(.98); }
+
+.phone.mask .balance-amount b,
+.phone.mask .metric b,
+.phone.mask .hero-amount b,
+.phone.mask .hero-metrics b { filter: blur(8px); user-select: none; }
+
+.theme-toggle {
+  position: absolute;
+  top: 28px;
+  right: 40px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid #d2c2a9;
+  border-radius: 99px;
+  background: #fffbf3;
+  color: #241f18;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.theme-toggle:focus-visible { outline: 2px solid #b4502a; outline-offset: 2px; }
+.planche { position: relative; }
+
+/* État vide */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26px 10px 0;
+  text-align: center;
+}
+.empty .art { width: 124px; height: 124px; }
+.empty h3 { margin: 14px 0 0; font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -.025em; }
+.empty p { max-width: 270px; margin: 8px 0 20px; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+.empty .btn + .btn { margin-top: 9px; }
+
+/* ---------- Notes de bas de planche ---------- */
+
+.changes {
+  max-width: 1100px;
+  margin: 0 auto 80px;
+  padding: 0 32px;
+}
+
+.changes h2 {
+  margin: 0 0 20px;
+  font-family: var(--serif);
+  font-size: 29px;
+  font-weight: 500;
+  letter-spacing: -.03em;
+}
+
+.change-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.change {
+  padding: 18px 19px;
+  border: 1px solid #ded1bb;
+  border-radius: 17px;
+  background: rgba(255, 251, 243, .72);
+}
+
+.change .n {
+  display: inline-grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: #241f18;
+  color: #f7f1e6;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.change h4 {
+  margin: 0 0 5px;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.change p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #6b5f4f;
+}
+
+.foot-note {
+  max-width: 1100px;
+  margin: -30px auto 80px;
+  padding: 0 32px;
+  font-size: 12px;
+  color: #6f6556;
+}
+
+@media (max-width: 900px) {
+  .tokens { grid-template-columns: 1fr; }
+  .planche { padding: 44px 22px 8px; }
+  .gallery { padding: 40px 16px 56px; gap: 40px; }
+  .device-wrap { width: min(390px, 100%); }
+  .device { width: 100%; height: auto; aspect-ratio: 390 / 844; }
+  .changes, .foot-note { padding: 0 22px; }
+}
+
+@media (max-width: 430px) {
+  .device { border-width: 6px; padding: 6px; border-radius: 44px; }
+  .phone { border-radius: 38px; }
+  .auth h1 { font-size: 31px; }
+  .body { padding-left: 18px; padding-right: 18px; }
+  .bottom-bar { padding-left: 18px; padding-right: 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== SPRITE D'ICÔNES ========== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10.6 12 3l9 7.6V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/>
+      <path d="M8 2v18M12 7h4M12 11h4"/>
+    </symbol>
+    <symbol id="i-book-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/>
+      <path d="M8 2v18M15.5 8v6M12.5 11h6"/>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 3l18 18M10.6 5.2A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17.4 17.4 0 0 1-3.2 4M6.2 6.2A17.5 17.5 0 0 0 2 12s3.5 7 10 7a10.8 10.8 0 0 0 5.8-1.7"/>
+      <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+      <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>
+    </symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+      <path d="M4 6h16M7 12h10M10 18h4"/>
+    </symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 5l-7 7 7 7"/>
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 5l7 7-7 7"/>
+    </symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 9l6 6 6-6"/>
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5M6 11l6-6 6 6"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14M6 13l6 6 6-6"/>
+    </symbol>
+    <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor">
+      <circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>
+    </symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>
+    </symbol>
+    <symbol id="i-food" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 3v6a2 2 0 0 0 2 2 2 2 0 0 0 2-2V3M6 11v10M16 3c-1.4 2.4-1.4 6.4.2 8.2V21M19.5 3c1.3 2.2 1.3 6.2-.1 8.2V21"/>
+    </symbol>
+    <symbol id="i-transport" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 16l1.4-5.3A2 2 0 0 1 8.3 9h7.4a2 2 0 0 1 1.9 1.7L19 16"/>
+      <rect x="3" y="15" width="18" height="5" rx="2"/><path d="M7 20v1M17 20v1M6.5 17.5h.01M17.5 17.5h.01"/>
+    </symbol>
+    <symbol id="i-studies" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V17c0 1.6 2.7 3 6 3s6-1.4 6-3v-5.5M22 9v6"/>
+    </symbol>
+    <symbol id="i-health" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/>
+    </symbol>
+    <symbol id="i-leisure" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 10v5M4.5 12.5h5M16 11h.01M18.5 14h.01"/>
+    </symbol>
+    <symbol id="i-subscriptions" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 7h8M17 7h3M4 12h3M12 12h8M4 17h8M17 17h3"/>
+      <circle cx="14.5" cy="7" r="2.2"/><circle cx="9.5" cy="12" r="2.2"/><circle cx="14.5" cy="17" r="2.2"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>
+    </symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14h2"/>
+    </symbol>
+    <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-.9.6-1.5 1.2-1.5 2.5"/><path d="M12 17h.01"/>
+    </symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 12l5 5L20 6"/>
+    </symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14 6l4 4"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 16V4M7 9l5-5 5 5M4 21h16"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6L6 18"/>
+    </symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l2.1 6.1L20 11l-5.9 1.9L12 19l-2.1-6.1L4 11l5.9-1.9z"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>
+    </symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12l9-9h7a2 2 0 0 1 2 2v7l-9 9z"/><circle cx="8.2" cy="8.2" r="1.4"/>
+    </symbol>
+    <symbol id="i-signal" viewBox="0 0 17 11" fill="currentColor">
+      <rect x="0" y="7" width="2.6" height="4" rx="0.8"/><rect x="4.4" y="5" width="2.6" height="6" rx="0.8"/><rect x="8.8" y="2.8" width="2.6" height="8.2" rx="0.8"/><rect x="13.2" y="0" width="2.6" height="11" rx="0.8"/>
+    </symbol>
+    <symbol id="i-wifi" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <path d="M1.5 3.6a9.4 9.4 0 0 1 12 0M3.8 6a6 6 0 0 1 7.4 0M6 8.2a2.6 2.6 0 0 1 3 0"/><circle cx="7.5" cy="10" r="0.8" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-battery" viewBox="0 0 23 11" fill="none">
+      <rect x="0.5" y="0.5" width="19" height="10" rx="2.8" stroke="currentColor" opacity=".5"/>
+      <rect x="2" y="2" width="14.5" height="7" rx="1.6" fill="currentColor"/>
+      <path d="M21 3.5v4c1-.3 1.4-.9 1.4-2s-.4-1.7-1.4-2z" fill="currentColor" opacity=".5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ========== EN-TÊTE ========== -->
+<header class="planche">
+  <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">Tout en sombre</button>
+  <span class="kicker">Direction artistique · proposition 01 · v2</span>
+  <h1>Dafatir, le carnet<br><em>qui a de la mémoire.</em></h1>
+  <p class="lede">
+    Une refonte <strong>mobile-first</strong> qui assume l’identité du carnet comptable : papier ivoire,
+    encre chaude, filets fins et une touche de terracotta. Moins d’ombres et de dégradés, plus de
+    hiérarchie, d’icônes et de gestes évidents. Chaque montant se lit d’un coup d’œil, chaque action
+    tombe sous le pouce.
+  </p>
+
+  <div class="tokens">
+    <div class="token-card">
+      <p class="token-label">Palette · papier & encre</p>
+      <div class="swatches">
+        <div class="swatch"><i style="background:#f7f1e6"></i><div><b>Ivoire</b><span>#F7F1E6</span></div></div>
+        <div class="swatch"><i style="background:#241f18"></i><div><b>Encre</b><span>#241F18</span></div></div>
+        <div class="swatch"><i style="background:#b4502a"></i><div><b>Terracotta</b><span>#B4502A</span></div></div>
+        <div class="swatch"><i style="background:#2e6b4f"></i><div><b>Forêt</b><span>#2E6B4F</span></div></div>
+        <div class="swatch"><i style="background:#b04434"></i><div><b>Brique</b><span>#B04434</span></div></div>
+        <div class="swatch"><i style="background:#b07c22"></i><div><b>Ocre</b><span>#B07C22</span></div></div>
+      </div>
+      <div class="principles">
+        <span>Moins d’ombres</span>
+        <span>Filets de carnet</span>
+        <span>Icônes systématiques</span>
+        <span>Cibles ≥ 44 px</span>
+        <span>Navigation basse</span>
+        <span>Mode sombre chaud</span>
+      </div>
+    </div>
+
+    <div class="token-card">
+      <p class="token-label">Typographie</p>
+      <div class="type-spec">
+        <div>
+          <div class="serif-sample">Aa 2 480</div>
+          <small>Fraunces · titres & montants</small>
+        </div>
+        <div>
+          <div class="sans-sample">Aa 48</div>
+          <small>Manrope · texte & labels</small>
+        </div>
+      </div>
+      <p class="sub" style="margin-top:16px;color:#6b5f4f">
+        Le serif apporte la chaleur et la mémoire du carnet ; le sans-serif garde l’interface
+        contemporaine, lisible et dense là où il faut.
+      </p>
+    </div>
+  </div>
+</header>
+
+<!-- ========== GALERIE ========== -->
+<main class="gallery">
+
+  <!-- 01 · CONNEXION -->
+  <section class="device-wrap">
+    <div class="device">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="status">
+          <span>9:41</span>
+          <span class="status-icons">
+            <svg width="17" height="11"><use href="#i-signal"/></svg>
+            <svg width="15" height="11"><use href="#i-wifi"/></svg>
+            <svg width="23" height="11"><use href="#i-battery"/></svg>
+          </span>
+        </div>
+        <div class="body auth">
+          <div class="brand">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" rx="14" fill="#B4502A"/>
+              <path d="M12.5 14.8c4.7-1.9 8.5-.9 11.5 1.2 3-2.1 6.8-3.1 11.5-1.2v18.8c-4.4-1.7-8.2-.9-11.5 1.4-3.3-2.3-7.1-3.1-11.5-1.4z" fill="#F7F1E6"/>
+              <path d="M24 16v19" stroke="#B4502A" stroke-width="1.6"/>
+              <path d="M16 20.5h4.4M16 24.5h4.4M27.6 20.5H32M27.6 24.5H32" stroke="#B4502A" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+            </svg>
+            <div class="brand-name">Dafatir <em>PRO</em></div>
+          </div>
+
+          <h1>Vos cahiers,<br><em>toujours en ordre.</em></h1>
+          <p class="sub">Connectez-vous pour retrouver vos comptes, vos budgets et vos écritures.</p>
+
+          <div class="rule"></div>
+
+          <div class="field">
+            <label>Identifiant</label>
+            <div class="input placeholder">
+              <svg class="ic"><use href="#i-user"/></svg>
+              <input class="value" type="text" placeholder="Nom, téléphone ou email" autocomplete="username" aria-label="Identifiant">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Mot de passe</label>
+            <div class="input">
+              <svg class="ic"><use href="#i-lock"/></svg>
+              <input class="value" type="password" value="motdepasse" autocomplete="current-password" aria-label="Mot de passe" data-pwd-input>
+              <button type="button" class="eye" data-pwd aria-label="Afficher le mot de passe"><svg class="ic"><use href="#i-eye"/></svg></button>
+            </div>
+          </div>
+
+          <button type="button" class="btn primary">
+            Se connecter
+            <svg class="ic"><use href="#i-chevron-right"/></svg>
+          </button>
+
+          <div class="divider">ou</div>
+
+          <button type="button" class="btn ghost">
+            <svg class="ic"><use href="#i-user"/></svg>
+            Continuer sans compte
+          </button>
+
+          <div class="local-note">
+            <svg class="ic"><use href="#i-shield"/></svg>
+            <span>Vos données restent sur cet appareil. Aucun compte n’est nécessaire.</span>
+          </div>
+
+          <div class="auth-foot">
+            Pas encore de compte ? <b>Créer un compte</b>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><span class="num">01</span><h3>Connexion</h3></div>
+    <p>Marque assumée, promesse claire, formulaire aéré. Le mode local est présenté comme un choix, pas comme une alerte.</p>
+  </section>
+
+  <!-- 02 · ACCUEIL -->
+  <section class="device-wrap">
+    <div class="device">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="status">
+          <span>9:41</span>
+          <span class="status-icons">
+            <svg width="17" height="11"><use href="#i-signal"/></svg>
+            <svg width="15" height="11"><use href="#i-wifi"/></svg>
+            <svg width="23" height="11"><use href="#i-battery"/></svg>
+          </span>
+        </div>
+        <div class="body">
+          <div class="scroll">
+            <div class="topbar">
+              <div>
+                <p class="eyebrow">Mercredi 14 octobre</p>
+                <h1 class="screen-title">Bonjour, Mohamed</h1>
+              </div>
+              <div class="top-actions">
+                <button type="button" class="icon-btn badge-dot" aria-label="Notifications"><svg class="ic"><use href="#i-bell"/></svg></button>
+                <div class="avatar">MB</div>
+              </div>
+            </div>
+
+            <section class="balance">
+              <div class="balance-head">
+                <span class="eyebrow">Solde global</span>
+                <button type="button" class="eye" aria-label="Masquer les montants"><svg class="ic"><use href="#i-eye"/></svg></button>
+              </div>
+              <div class="balance-amount"><b>2 480,50</b><span>DT</span></div>
+              <span class="trend"><svg class="ic"><use href="#i-arrow-up"/></svg>+12,4 % ce mois</span>
+              <div class="balance-foot">
+                <div class="metric">
+                  <span class="metric-icon in"><svg class="ic"><use href="#i-arrow-up"/></svg></span>
+                  <div><small>Revenus</small><b>4 200,00 DT</b></div>
+                </div>
+                <div class="metric">
+                  <span class="metric-icon out"><svg class="ic"><use href="#i-arrow-down"/></svg></span>
+                  <div><small>Dépenses</small><b>1 719,50 DT</b></div>
+                </div>
+              </div>
+            </section>
+
+            <div class="quick">
+              <button type="button" class="q primary">
+                <span class="qicon"><svg class="ic"><use href="#i-plus"/></svg></span>
+                <span>Nouvelle écriture</span>
+              </button>
+              <button type="button" class="q">
+                <span class="qicon"><svg class="ic"><use href="#i-book-plus"/></svg></span>
+                <span>Nouveau cahier</span>
+              </button>
+              <button type="button" class="q">
+                <span class="qicon"><svg class="ic"><use href="#i-upload"/></svg></span>
+                <span>Importer</span>
+              </button>
+            </div>
+
+            <div class="section-head">
+              <div style="display:flex;align-items:center;gap:7px">
+                <h2 class="section-title">Mes cahiers</h2>
+                <span class="count">4</span>
+              </div>
+              <button type="button" class="link">Tout voir <svg class="ic"><use href="#i-chevron-right"/></svg></button>
+            </div>
+
+            <article class="ledger" style="--c:var(--forest);--cs:var(--forest-soft)">
+              <div class="ledger-icon"><svg class="ic"><use href="#i-home"/></svg></div>
+              <div class="ledger-main">
+                <h4>Maison</h4>
+                <p>Dépenses du foyer</p>
+                <div class="progress"><i style="width:43%"></i></div>
+              </div>
+              <div class="ledger-amt"><b class="pos">1 240,00</b><small>43 % du budget</small></div>
+            </article>
+
+            <article class="ledger" style="--c:var(--accent);--cs:var(--accent-soft)">
+              <div class="ledger-icon"><svg class="ic"><use href="#i-book"/></svg></div>
+              <div class="ledger-main">
+                <h4>Atelier</h4>
+                <p>Activité & fournisseurs</p>
+                <div class="progress"><i style="width:42%"></i></div>
+              </div>
+              <div class="ledger-amt"><b class="pos">860,20</b><small>42 % du budget</small></div>
+            </article>
+
+            <div class="section-head" style="margin-top:12px">
+              <h2 class="section-title">Dernières écritures</h2>
+              <button type="button" class="link">Tout voir <svg class="ic"><use href="#i-chevron-right"/></svg></button>
+            </div>
+
+            <div class="entry">
+              <div class="entry-icon" style="background:var(--ochre-soft);color:var(--ochre)"><svg class="ic"><use href="#i-food"/></svg></div>
+              <div class="entry-main">
+                <h5>Courses Carrefour</h5>
+                <p>Alimentation · aujourd’hui, 09:30</p>
+              </div>
+              <span class="entry-amt out">−86,40 DT</span>
+            </div>
+            <div class="entry">
+              <div class="entry-icon" style="background:var(--forest-soft);color:var(--forest)"><svg class="ic"><use href="#i-arrow-down"/></svg></div>
+              <div class="entry-main">
+                <h5>Salaire octobre <svg class="ic"><use href="#i-repeat"/></svg></h5>
+                <p>Revenu · 01 oct.</p>
+              </div>
+              <span class="entry-amt in">+2 400,00 DT</span>
+            </div>
+          </div>
+        </div>
+        <nav class="tabbar" aria-label="Navigation principale">
+          <button type="button" class="tab on" aria-current="page"><svg class="ic"><use href="#i-home"/></svg>Accueil</button>
+          <button type="button" class="tab"><svg class="ic"><use href="#i-book"/></svg>Cahiers</button>
+          <button type="button" class="tab"><svg class="ic"><use href="#i-chart"/></svg>Analyses</button>
+          <button type="button" class="tab"><svg class="ic"><use href="#i-user"/></svg>Profil</button>
+        </nav>
+      </div>
+    </div>
+    <div class="caption"><span class="num">02</span><h3>Accueil</h3></div>
+    <p>Le solde devient une page de carnet. Trois actions rapides, immédiatement accessibles au pouce.</p>
+  </section>
+
+  <!-- 03 · CAHIERS -->
+  <section class="device-wrap">
+    <div class="device">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="status">
+          <span>9:41</span>
+          <span class="status-icons">
+            <svg width="17" height="11"><use href="#i-signal"/></svg>
+            <svg width="15" height="11"><use href="#i-wifi"/></svg>
+            <svg width="23" height="11"><use href="#i-battery"/></svg>
+          </span>
+        </div>
+        <div class="body">
+          <div class="scroll">
+            <div class="topbar">
+              <div>
+                <p class="eyebrow">Bibliothèque</p>
+                <h1 class="screen-title">Mes cahiers</h1>
+              </div>
+              <button type="button" class="icon-btn" aria-label="Ajouter un cahier"><svg class="ic"><use href="#i-plus"/></svg></button>
+            </div>
+
+            <div class="search-row">
+              <div class="search">
+                <svg class="ic"><use href="#i-search"/></svg>
+                <span>Rechercher un cahier…</span>
+              </div>
+              <button type="button" class="filter-btn" aria-label="Filtres"><svg class="ic"><use href="#i-filter"/></svg></button>
+            </div>
+
+            <div class="chips" style="margin-bottom:14px">
+              <button type="button" class="chip on">Tous <span style="opacity:.55">8</span></button>
+              <button type="button" class="chip">Budget suivi</button>
+              <button type="button" class="chip">Positifs</button>
+            </div>
+
+            <article class="ledger" style="--c:var(--forest);--cs:var(--forest-soft)">
+              <div class="ledger-icon"><svg class="ic"><use href="#i-home"/></svg></div>
+              <div class="ledger-main">
+                <h4>Maison</h4>
+                <p>24 écritures · budget 5 000 DT</p>
+                <div class="progress"><i style="width:43%"></i></div>
+              </div>
+              <div class="ledger-amt"><b class="pos">1 240,00</b><small>43 %</small></div>
+            </article>
+
+            <article class="ledger" style="--c:var(--accent);--cs:var(--accent-soft)">
+              <div class="ledger-icon"><svg class="ic"><use href="#i-book"/></svg></div>
+              <div class="ledger-main">
+                <h4>Atelier</h4>
+                <p>18 écritures · budget 3 000 DT</p>
+                <div class="progress"><i style="width:42%"></i></div>
+              </div>
+              <div class="ledger-amt"><b class="pos">860,20</b><small>42 %</small></div>
+            </article>
+
+            <article class="ledger" style="--c:var(--ochre);--cs:var(--ochre-soft)">
+              <div class="ledger-icon"><svg class="ic"><use href="#i-studies"/></svg></div>
+              <div class="ledger-main">
+                <h4>Études</h4>
+                <p>9 écritures · budget 1 200 DT</p>
+                <div class="progress warn"><i style="width:91%"></i></div>
+              </div>
+              <div class="ledger-amt"><b class="neg">−320,00</b><small style="color:var(--brick)">91 %</small></div>
+            </article>
+
+            <article class="ledger" style="--c:var(--ink-3);--cs:var(--paper-deep)">
+              <div class="ledger-icon"><svg class="ic"><use href="#i-tag"/></svg></div>
+              <div class="ledger-main">
+                <h4>Voyages</h4>
+                <p>6 écritures · sans budget</p>
+              </div>
+              <div class="ledger-amt"><b>+420,00</b><small>DT</small></div>
+            </article>
+
+            <button type="button" class="btn ghost" style="border-style:dashed;color:var(--accent);margin-top:4px">
+              <svg class="ic"><use href="#i-plus"/></svg>
+              Créer un cahier
+            </button>
+          </div>
+        </div>
+        <nav class="tabbar" aria-label="Navigation principale">
+          <button type="button" class="tab"><svg class="ic"><use href="#i-home"/></svg>Accueil</button>
+          <button type="button" class="tab on" aria-current="page"><svg class="ic"><use href="#i-book"/></svg>Cahiers</button>
+          <button type="button" class="tab"><svg class="ic"><use href="#i-chart"/></svg>Analyses</button>
+          <button type="button" class="tab"><svg class="ic"><use href="#i-user"/></svg>Profil</button>
+        </nav>
+      </div>
+    </div>
+    <div class="caption"><span class="num">03</span><h3>Cahiers</h3></div>
+    <p>Recherche, filtres et jauges de budget lisibles. Chaque cahier garde un filet de couleur, comme un signet.</p>
+  </section>
+
+  <!-- 04 · DÉTAIL CAHIER -->
+  <section class="device-wrap">
+    <div class="device">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="status">
+          <span>9:41</span>
+          <span class="status-icons">
+            <svg width="17" height="11"><use href="#i-signal"/></svg>
+            <svg width="15" height="11"><use href="#i-wifi"/></svg>
+            <svg width="23" height="11"><use href="#i-battery"/></svg>
+          </span>
+        </div>
+        <div class="body">
+          <div class="scroll">
+            <div class="topbar center">
+              <button type="button" class="icon-btn sm" aria-label="Retour"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
+              <div class="top-title">
+                <h2>Maison</h2>
+                <p>Dépenses du foyer</p>
+              </div>
+              <button type="button" class="icon-btn sm" aria-label="Plus d’options"><svg class="ic"><use href="#i-more"/></svg></button>
+            </div>
+
+            <section class="ledger-hero" style="--c:var(--forest)">
+              <div class="hero-top">
+                <div class="ledger-icon" style="--c:var(--forest);--cs:var(--forest-soft)"><svg class="ic"><use href="#i-home"/></svg></div>
+                <div style="flex:1;min-width:0">
+                  <h3>Solde du cahier</h3>
+                  <p>Mis à jour aujourd’hui</p>
+                </div>
+                <button type="button" class="eye" aria-label="Masquer les montants"><svg class="ic"><use href="#i-eye"/></svg></button>
+              </div>
+              <div class="hero-amount">
+                <b>1 240,00</b>
+                <span>DT</span>
+              </div>
+              <div class="hero-metrics">
+                <span>Revenus <b class="in">3 400,00</b></span>
+                <span>Dépenses <b class="out">2 160,00</b></span>
+              </div>
+              <div class="budget-line">
+                <div class="top">
+                  <span>Budget mensuel</span>
+                  <b>43 % · 2 160 / 5 000 DT</b>
+                </div>
+                <div class="progress" style="--c:var(--forest);margin-top:0"><i style="width:43%"></i></div>
+              </div>
+            </section>
+
+            <div class="search-row" style="margin-top:14px">
+              <div class="search">
+                <svg class="ic"><use href="#i-search"/></svg>
+                <span>Rechercher une écriture…</span>
+              </div>
+              <button type="button" class="filter-btn on" aria-label="Filtres"><svg class="ic"><use href="#i-filter"/></svg></button>
+            </div>
+
+            <div class="chips" style="margin-bottom:2px">
+              <button type="button" class="chip on">Tout</button>
+              <button type="button" class="chip">Dépenses</button>
+              <button type="button" class="chip">Revenus</button>
+              <button type="button" class="chip">Récurrent</button>
+            </div>
+
+            <div class="group-label">Aujourd’hui</div>
+            <div class="entry">
+              <div class="entry-icon" style="background:var(--ochre-soft);color:var(--ochre)"><svg class="ic"><use href="#i-food"/></svg></div>
+              <div class="entry-main">
+                <h5>Courses Carrefour</h5>
+                <p>Alimentation · 09:30</p>
+              </div>
+              <span class="entry-amt out">−86,40 DT</span>
+            </div>
+            <div class="entry">
+              <div class="entry-icon" style="background:var(--accent-soft);color:var(--accent-ink)"><svg class="ic"><use href="#i-transport"/></svg></div>
+              <div class="entry-main">
+                <h5>Essence</h5>
+                <p>Transport · 08:10</p>
+              </div>
+              <span class="entry-amt out">−45,00 DT</span>
+            </div>
+            <div class="entry">
+              <div class="entry-icon" style="background:var(--paper-deep);color:var(--ink-2)"><svg class="ic"><use href="#i-subscriptions"/></svg></div>
+              <div class="entry-main">
+                <h5>Internet fibre <svg class="ic"><use href="#i-repeat"/></svg></h5>
+                <p>Abonnements · mensuel</p>
+              </div>
+              <span class="entry-amt out">−39,90 DT</span>
+            </div>
+
+            <div class="group-label">Hier</div>
+            <div class="entry">
+              <div class="entry-icon" style="background:var(--ochre-soft);color:var(--ochre)"><svg class="ic"><use href="#i-food"/></svg></div>
+              <div class="entry-main">
+                <h5>Marché central </h5>
+                <p>Alimentation · 18:20</p>
+              </div>
+              <span class="entry-amt out">−32,50 DT</span>
+            </div>
+            <div class="entry">
+              <div class="entry-icon" style="background:var(--brick-soft);color:var(--brick)"><svg class="ic"><use href="#i-health"/></svg></div>
+              <div class="entry-main">
+                <h5>Pharmacie </h5>
+                <p>Santé · 16:45</p>
+              </div>
+              <span class="entry-amt out">−24,80 DT</span>
+            </div>
+
+            <div class="group-label">1 octobre</div>
+            <div class="entry">
+              <div class="entry-icon" style="background:var(--forest-soft);color:var(--forest)"><svg class="ic"><use href="#i-arrow-down"/></svg></div>
+              <div class="entry-main">
+                <h5>Salaire octobre <svg class="ic"><use href="#i-repeat"/></svg></h5>
+                <p>Revenu · mensuel</p>
+              </div>
+              <span class="entry-amt in">+2 400,00 DT</span>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-bar">
+          <button type="button" class="btn primary small">
+            <svg class="ic"><use href="#i-plus"/></svg>
+            Nouvelle écriture
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><span class="num">04</span><h3>Détail d’un cahier</h3></div>
+    <p>En-tête compact, budget explicite, écritures groupées par jour et action principale fixée en bas de l’écran.</p>
+  </section>
+
+  <!-- 05 · ANALYSES -->
+  <section class="device-wrap">
+    <div class="device">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="status">
+          <span>9:41</span>
+          <span class="status-icons">
+            <svg width="17" height="11"><use href="#i-signal"/></svg>
+            <svg width="15" height="11"><use href="#i-wifi"/></svg>
+            <svg width="23" height="11"><use href="#i-battery"/></svg>
+          </span>
+        </div>
+        <div class="body">
+          <div class="scroll">
+            <div class="topbar">
+              <div>
+                <p class="eyebrow">Votre activité</p>
+                <h1 class="screen-title">Analyses</h1>
+              </div>
+              <div class="month-switch">
+                <svg class="ic"><use href="#i-chevron-left"/></svg>
+                Octobre 2026
+                <svg class="ic"><use href="#i-chevron-right"/></svg>
+              </div>
+            </div>
+
+            <section class="summary">
+              <div class="net">
+                <div>
+                  <p class="eyebrow">Solde net</p>
+                  <b>2 480,50 <span>DT</span></b>
+                </div>
+                <span class="trend"><svg class="ic"><use href="#i-arrow-up"/></svg>+12,4 %</span>
+              </div>
+              <div class="summary-split">
+                <div class="metric">
+                  <span class="metric-icon in"><svg class="ic"><use href="#i-arrow-up"/></svg></span>
+                  <div><small>Revenus</small><b>4 200,00 DT</b></div>
+                </div>
+                <div class="metric">
+                  <span class="metric-icon out"><svg class="ic"><use href="#i-arrow-down"/></svg></span>
+                  <div><small>Dépenses</small><b>1 719,50 DT</b></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="chart-card">
+              <div class="chart-head">
+                <h2 class="section-title">Flux des 5 derniers mois</h2>
+                <div class="legend">
+                  <span><i style="background:var(--forest)"></i>Revenus</span>
+                  <span><i style="background:var(--brick)"></i>Dépenses</span>
+                </div>
+              </div>
+              <div class="bars" role="img" aria-label="Revenus et dépenses de juin à octobre">
+                <div class="week">
+                  <div class="pair"><i class="inc" style="height:52%"></i><i class="exp" style="height:24%"></i></div>
+                  <span>Juin</span>
+                </div>
+                <div class="week">
+                  <div class="pair"><i class="inc" style="height:42%"></i><i class="exp" style="height:33%"></i></div>
+                  <span>Juil.</span>
+                </div>
+                <div class="week">
+                  <div class="pair"><i class="inc" style="height:66%"></i><i class="exp" style="height:47%"></i></div>
+                  <span>Août</span>
+                </div>
+                <div class="week">
+                  <div class="pair"><i class="inc" style="height:58%"></i><i class="exp" style="height:39%"></i></div>
+                  <span>Sept.</span>
+                </div>
+                <div class="week">
+                  <div class="pair"><i class="inc" style="height:31%"></i><i class="exp" style="height:19%"></i></div>
+                  <span>Oct.</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="donut-row">
+              <div class="donut" role="img" aria-label="Répartition des dépenses : alimentation 34 %, transport 23 %, abonnements 15 %, santé 14 %, autres 14 %">
+                <div class="center"><b>1 719</b><span>DT</span></div>
+              </div>
+              <div class="cat-list">
+                <div class="cat"><i style="background:var(--accent)"></i><span>Alimentation</span><b>584</b><small>34 %</small></div>
+                <div class="cat"><i style="background:var(--ochre)"></i><span>Transport</span><b>396</b><small>23 %</small></div>
+                <div class="cat"><i style="background:var(--forest)"></i><span>Abonnements</span><b>258</b><small>15 %</small></div>
+                <div class="cat"><i style="background:var(--brick)"></i><span>Santé</span><b>241</b><small>14 %</small></div>
+                <div class="cat"><i style="background:var(--ink-3)"></i><span>Autres</span><b>240</b><small>14 %</small></div>
+              </div>
+            </section>
+
+            <div class="section-head" style="margin-top:12px">
+              <h2 class="section-title">Par cahier</h2>
+              <button type="button" class="link">Détails <svg class="ic"><use href="#i-chevron-right"/></svg></button>
+            </div>
+
+            <article class="ledger" style="--c:var(--forest);--cs:var(--forest-soft)">
+              <div class="ledger-icon"><svg class="ic"><use href="#i-home"/></svg></div>
+              <div class="ledger-main">
+                <h4>Maison</h4>
+                <div class="progress"><i style="width:64%"></i></div>
+              </div>
+              <div class="ledger-amt"><b class="pos">+1 240,00</b><small>solde</small></div>
+            </article>
+            <article class="ledger" style="--c:var(--accent);--cs:var(--accent-soft)">
+              <div class="ledger-icon"><svg class="ic"><use href="#i-book"/></svg></div>
+              <div class="ledger-main">
+                <h4>Atelier</h4>
+                <div class="progress"><i style="width:38%"></i></div>
+              </div>
+              <div class="ledger-amt"><b class="pos">+860,20</b><small>solde</small></div>
+            </article>
+          </div>
+        </div>
+        <nav class="tabbar" aria-label="Navigation principale">
+          <button type="button" class="tab"><svg class="ic"><use href="#i-home"/></svg>Accueil</button>
+          <button type="button" class="tab"><svg class="ic"><use href="#i-book"/></svg>Cahiers</button>
+          <button type="button" class="tab on" aria-current="page"><svg class="ic"><use href="#i-chart"/></svg>Analyses</button>
+          <button type="button" class="tab"><svg class="ic"><use href="#i-user"/></svg>Profil</button>
+        </nav>
+      </div>
+    </div>
+    <div class="caption"><span class="num">05</span><h3>Analyses</h3></div>
+    <p>Des graphiques sobres, sans dégradés : barres forêt/brique, donut lisible et légende avec montants réels.</p>
+  </section>
+
+  <!-- 06 · NOUVELLE ÉCRITURE -->
+  <section class="device-wrap">
+    <div class="device">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="status">
+          <span>9:41</span>
+          <span class="status-icons">
+            <svg width="17" height="11"><use href="#i-signal"/></svg>
+            <svg width="15" height="11"><use href="#i-wifi"/></svg>
+            <svg width="23" height="11"><use href="#i-battery"/></svg>
+          </span>
+        </div>
+        <div class="body">
+          <div class="scroll">
+            <div class="topbar center">
+              <button type="button" class="icon-btn sm" aria-label="Fermer"><svg class="ic"><use href="#i-close"/></svg></button>
+              <div class="top-title">
+                <h2>Nouvelle écriture</h2>
+                <p>Maison</p>
+              </div>
+              <span style="width:44px"></span>
+            </div>
+
+            <div class="form-body" style="padding:0">
+              <div class="seg">
+                <button type="button" class="on expense"><svg class="ic"><use href="#i-arrow-up"/></svg>Dépense</button>
+                <button type="button" class="income"><svg class="ic"><use href="#i-arrow-down"/></svg>Revenu</button>
+              </div>
+
+              <div class="amount-box">
+                <div class="label"><span>Montant</span><span class="kind">Dépense</span></div>
+                <div class="amount-input"><b>12,50</b><span>DT</span></div>
+                <span class="hint">Touchez pour saisir le montant</span>
+              </div>
+
+              <div class="cat-title">
+                <h2 class="section-title">Catégorie</h2>
+                <span>Choisir une seule</span>
+              </div>
+              <div class="cat-grid">
+                <button type="button" class="cat-tile on"><svg class="ic"><use href="#i-food"/></svg>Alimentation</button>
+                <button type="button" class="cat-tile"><svg class="ic"><use href="#i-transport"/></svg>Transport</button>
+                <button type="button" class="cat-tile"><svg class="ic"><use href="#i-studies"/></svg>Études</button>
+                <button type="button" class="cat-tile"><svg class="ic"><use href="#i-health"/></svg>Santé</button>
+                <button type="button" class="cat-tile"><svg class="ic"><use href="#i-leisure"/></svg>Loisirs</button>
+                <button type="button" class="cat-tile"><svg class="ic"><use href="#i-subscriptions"/></svg>Abonnements</button>
+              </div>
+
+              <div style="margin-top:15px">
+                <div class="field-row" style="margin-bottom:7px">
+                  <span class="lead"><svg class="ic"><use href="#i-edit"/></svg></span>
+                  <div class="text"><small>Description</small><b>Boulangerie</b></div>
+                </div>
+                <div class="field-row" style="margin-bottom:7px">
+                  <span class="lead"><svg class="ic"><use href="#i-calendar"/></svg></span>
+                  <div class="text"><small>Date</small><b>Aujourd’hui, 14 octobre</b></div>
+                  <svg class="ic chev"><use href="#i-chevron-right"/></svg>
+                </div>
+                <div class="field-row">
+                  <span class="lead"><svg class="ic"><use href="#i-repeat"/></svg></span>
+                  <div class="text"><small>Répéter</small><b>Chaque mois</b></div>
+                  <button type="button" class="switch on" role="switch" aria-checked="true" aria-label="Répéter chaque mois"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-bar">
+          <button type="button" class="btn primary">
+            <svg class="ic"><use href="#i-check"/></svg>
+            <span data-save>Enregistrer la dépense</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><span class="num">06</span><h3>Nouvelle écriture</h3></div>
+    <p>Montant en grand, catégories iconographiées, champs regroupés et bouton d’enregistrement à portée de pouce.</p>
+  </section>
+
+  <!-- 07 · PROFIL -->
+  <section class="device-wrap">
+    <div class="device">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="status">
+          <span>9:41</span>
+          <span class="status-icons">
+            <svg width="17" height="11"><use href="#i-signal"/></svg>
+            <svg width="15" height="11"><use href="#i-wifi"/></svg>
+            <svg width="23" height="11"><use href="#i-battery"/></svg>
+          </span>
+        </div>
+        <div class="body">
+          <div class="scroll">
+            <div class="topbar">
+              <div>
+                <p class="eyebrow">Votre espace</p>
+                <h1 class="screen-title">Profil</h1>
+              </div>
+              <button type="button" class="icon-btn" aria-label="Réglages"><svg class="ic"><use href="#i-settings"/></svg></button>
+            </div>
+
+            <section class="profile-card">
+              <div class="profile-avatar">MB</div>
+              <div class="profile-main">
+                <h3>Mohamed Ben H.</h3>
+                <p>mohamed.bh@email.com</p>
+                <span class="soft-badge"><svg class="ic"><use href="#i-shield"/></svg>Données locales</span>
+              </div>
+              <button type="button" class="icon-btn sm" aria-label="Modifier le profil"><svg class="ic"><use href="#i-edit"/></svg></button>
+            </section>
+
+            <div class="banner">
+              <svg class="ic"><use href="#i-sparkle"/></svg>
+              <div class="banner-text">
+                <b>Vos données restent ici.</b>
+                <p>Créez un compte pour les retrouver sur tous vos appareils.</p>
+              </div>
+              <button type="button">Créer un compte</button>
+            </div>
+
+            <div class="section-caption">Préférences</div>
+            <div class="group" style="margin-top:0">
+              <div class="row">
+                <span class="lead ochre"><svg class="ic"><use href="#i-settings"/></svg></span>
+                <span class="label">Paramètres</span>
+                <svg class="ic chev"><use href="#i-chevron-right"/></svg>
+              </div>
+              <div class="row">
+                <span class="lead accent"><svg class="ic"><use href="#i-repeat"/></svg></span>
+                <span class="label">Écritures récurrentes<small>3 actives</small></span>
+                <svg class="ic chev"><use href="#i-chevron-right"/></svg>
+              </div>
+              <div class="row">
+                <span class="lead forest"><svg class="ic"><use href="#i-wallet"/></svg></span>
+                <span class="label">Devise</span>
+                <span class="value">Dinar tunisien</span>
+                <svg class="ic chev"><use href="#i-chevron-right"/></svg>
+              </div>
+              <div class="row">
+                <span class="lead"><svg class="ic"><use href="#i-globe"/></svg></span>
+                <span class="label">Langue</span>
+                <span class="value">Français</span>
+                <svg class="ic chev"><use href="#i-chevron-right"/></svg>
+              </div>
+            </div>
+
+            <div class="section-caption">Compte</div>
+            <div class="group" style="margin-top:0">
+              <div class="row">
+                <span class="lead"><svg class="ic"><use href="#i-shield"/></svg></span>
+                <span class="label">Sécurité & confidentialité</span>
+                <svg class="ic chev"><use href="#i-chevron-right"/></svg>
+              </div>
+              <div class="row">
+                <span class="lead"><svg class="ic"><use href="#i-help"/></svg></span>
+                <span class="label">Aide & à propos</span>
+                <svg class="ic chev"><use href="#i-chevron-right"/></svg>
+              </div>
+              <div class="row danger">
+                <span class="lead brick"><svg class="ic"><use href="#i-logout"/></svg></span>
+                <span class="label">Se déconnecter</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <nav class="tabbar" aria-label="Navigation principale">
+          <button type="button" class="tab"><svg class="ic"><use href="#i-home"/></svg>Accueil</button>
+          <button type="button" class="tab"><svg class="ic"><use href="#i-book"/></svg>Cahiers</button>
+          <button type="button" class="tab"><svg class="ic"><use href="#i-chart"/></svg>Analyses</button>
+          <button type="button" class="tab on" aria-current="page"><svg class="ic"><use href="#i-user"/></svg>Profil</button>
+        </nav>
+      </div>
+    </div>
+    <div class="caption"><span class="num">07</span><h3>Profil</h3></div>
+    <p>Les réglages deviennent une liste claire, avec icônes colorées par domaine et valeur actuelle visible.</p>
+  </section>
+
+  <!-- 08 · ACCUEIL SOMBRE -->
+  <section class="device-wrap">
+    <div class="device">
+      <div class="phone dark">
+        <div class="island"></div>
+        <div class="status">
+          <span>21:08</span>
+          <span class="status-icons">
+            <svg width="17" height="11"><use href="#i-signal"/></svg>
+            <svg width="15" height="11"><use href="#i-wifi"/></svg>
+            <svg width="23" height="11"><use href="#i-battery"/></svg>
+          </span>
+        </div>
+        <div class="body">
+          <div class="scroll">
+            <div class="topbar">
+              <div>
+                <p class="eyebrow">Mercredi 14 octobre</p>
+                <h1 class="screen-title">Bonsoir, Mohamed</h1>
+              </div>
+              <div class="top-actions">
+                <button type="button" class="icon-btn badge-dot" aria-label="Notifications"><svg class="ic"><use href="#i-bell"/></svg></button>
+                <div class="avatar">MB</div>
+              </div>
+            </div>
+
+            <section class="balance">
+              <div class="balance-head">
+                <span class="eyebrow">Solde global</span>
+                <button type="button" class="eye" aria-label="Masquer les montants"><svg class="ic"><use href="#i-eye"/></svg></button>
+              </div>
+              <div class="balance-amount"><b>2 480,50</b><span>DT</span></div>
+              <span class="trend"><svg class="ic"><use href="#i-arrow-up"/></svg>+12,4 % ce mois</span>
+              <div class="balance-foot">
+                <div class="metric">
+                  <span class="metric-icon in"><svg class="ic"><use href="#i-arrow-up"/></svg></span>
+                  <div><small>Revenus</small><b>4 200,00 DT</b></div>
+                </div>
+                <div class="metric">
+                  <span class="metric-icon out"><svg class="ic"><use href="#i-arrow-down"/></svg></span>
+                  <div><small>Dépenses</small><b>1 719,50 DT</b></div>
+                </div>
+              </div>
+            </section>
+
+            <div class="quick">
+              <button type="button" class="q primary">
+                <span class="qicon"><svg class="ic"><use href="#i-plus"/></svg></span>
+                <span>Nouvelle écriture</span>
+              </button>
+              <button type="button" class="q">
+                <span class="qicon"><svg class="ic"><use href="#i-book-plus"/></svg></span>
+                <span>Nouveau cahier</span>
+              </button>
+              <button type="button" class="q">
+                <span class="qicon"><svg class="ic"><use href="#i-upload"/></svg></span>
+                <span>Importer</span>
+              </button>
+            </div>
+
+            <div class="section-head">
+              <div style="display:flex;align-items:center;gap:7px">
+                <h2 class="section-title">Mes cahiers</h2>
+                <span class="count">4</span>
+              </div>
+              <button type="button" class="link">Tout voir <svg class="ic"><use href="#i-chevron-right"/></svg></button>
+            </div>
+
+            <article class="ledger" style="--c:var(--forest);--cs:var(--forest-soft)">
+              <div class="ledger-icon"><svg class="ic"><use href="#i-home"/></svg></div>
+              <div class="ledger-main">
+                <h4>Maison</h4>
+                <p>Dépenses du foyer</p>
+                <div class="progress"><i style="width:43%"></i></div>
+              </div>
+              <div class="ledger-amt"><b class="pos">1 240,00</b><small>43 % du budget</small></div>
+            </article>
+
+            <article class="ledger" style="--c:var(--accent);--cs:var(--accent-soft)">
+              <div class="ledger-icon"><svg class="ic"><use href="#i-book"/></svg></div>
+              <div class="ledger-main">
+                <h4>Atelier</h4>
+                <p>Activité & fournisseurs</p>
+                <div class="progress"><i style="width:42%"></i></div>
+              </div>
+              <div class="ledger-amt"><b class="pos">860,20</b><small>42 % du budget</small></div>
+            </article>
+
+            <div class="section-head" style="margin-top:12px">
+              <h2 class="section-title">Dernières écritures</h2>
+              <button type="button" class="link">Tout voir <svg class="ic"><use href="#i-chevron-right"/></svg></button>
+            </div>
+
+            <div class="entry">
+              <div class="entry-icon" style="background:var(--ochre-soft);color:var(--ochre)"><svg class="ic"><use href="#i-food"/></svg></div>
+              <div class="entry-main">
+                <h5>Courses Carrefour</h5>
+                <p>Alimentation · aujourd’hui, 09:30</p>
+              </div>
+              <span class="entry-amt out">−86,40 DT</span>
+            </div>
+            <div class="entry">
+              <div class="entry-icon" style="background:var(--forest-soft);color:var(--forest)"><svg class="ic"><use href="#i-arrow-down"/></svg></div>
+              <div class="entry-main">
+                <h5>Salaire octobre <svg class="ic"><use href="#i-repeat"/></svg></h5>
+                <p>Revenu · 01 oct.</p>
+              </div>
+              <span class="entry-amt in">+2 400,00 DT</span>
+            </div>
+          </div>
+        </div>
+        <nav class="tabbar" aria-label="Navigation principale">
+          <button type="button" class="tab on" aria-current="page"><svg class="ic"><use href="#i-home"/></svg>Accueil</button>
+          <button type="button" class="tab"><svg class="ic"><use href="#i-book"/></svg>Cahiers</button>
+          <button type="button" class="tab"><svg class="ic"><use href="#i-chart"/></svg>Analyses</button>
+          <button type="button" class="tab"><svg class="ic"><use href="#i-user"/></svg>Profil</button>
+        </nav>
+      </div>
+    </div>
+    <div class="caption"><span class="num">08</span><h3>Accueil · mode sombre</h3></div>
+    <p>Un sombre chaud, encre et braise, qui prolonge le carnet le soir sans passer au bleu froid.</p>
+  </section>
+
+  <!-- 09 · ÉTAT VIDE -->
+  <section class="device-wrap">
+    <div class="device">
+      <div class="phone">
+        <div class="island"></div>
+        <div class="status">
+          <span>9:41</span>
+          <span class="status-icons">
+            <svg width="17" height="11"><use href="#i-signal"/></svg>
+            <svg width="15" height="11"><use href="#i-wifi"/></svg>
+            <svg width="23" height="11"><use href="#i-battery"/></svg>
+          </span>
+        </div>
+        <div class="body">
+          <div class="scroll">
+            <div class="topbar center">
+              <button type="button" class="icon-btn sm" aria-label="Retour"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
+              <div class="top-title">
+                <h2>Voyages</h2>
+                <p>Sans budget</p>
+              </div>
+              <button type="button" class="icon-btn sm" aria-label="Plus d’options"><svg class="ic"><use href="#i-more"/></svg></button>
+            </div>
+
+            <section class="ledger-hero" style="--c:var(--ink-3)">
+              <div class="hero-top">
+                <div class="ledger-icon" style="--c:var(--ink-3);--cs:var(--paper-deep)"><svg class="ic"><use href="#i-tag"/></svg></div>
+                <div style="flex:1;min-width:0">
+                  <h3>Solde du cahier</h3>
+                  <p>Aucune écriture</p>
+                </div>
+              </div>
+              <div class="hero-amount"><b>0,00</b><span>DT</span></div>
+            </section>
+
+            <div class="empty">
+              <svg class="art" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="54" fill="var(--paper-deep)"/>
+                <rect x="31" y="24" width="58" height="74" rx="8" fill="var(--card)" stroke="var(--rule-strong)" stroke-width="1.5"/>
+                <path d="M45 24v74" stroke="var(--rule-strong)" stroke-width="1.5"/>
+                <path d="M55 46h24M55 58h24M55 70h15" stroke="var(--rule-strong)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M72 24v22l6-4.5 6 4.5V24z" fill="var(--accent)"/>
+              </svg>
+              <h3>Ce cahier est vide</h3>
+              <p>Notez votre première dépense ou importez un relevé pour voir le solde apparaître.</p>
+              <button type="button" class="btn primary small"><svg class="ic"><use href="#i-plus"/></svg>Première écriture</button>
+              <button type="button" class="btn ghost small"><svg class="ic"><use href="#i-upload"/></svg>Importer un relevé</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><span class="num">09</span><h3>État vide</h3></div>
+    <p>Un cahier sans écriture reste engageant : illustration sobre, une action principale, une alternative.</p>
+  </section>
+
+</main>
+
+<!-- ========== CE QUI CHANGE ========== -->
+<section class="changes">
+  <h2>Ce que cette direction change</h2>
+  <div class="change-grid">
+    <article class="change">
+      <span class="n">01</span>
+      <h4>Une identité, pas un template</h4>
+      <p>Le papier ivoire, les filets de carnet et la terracotta remplacent le dégradé bleu générique. L’app ressemble enfin à son nom.</p>
+    </article>
+    <article class="change">
+      <span class="n">02</span>
+      <h4>La typographie fait le travail</h4>
+      <p>Fraunces donne du caractère aux titres et aux montants ; Manrope assure une lecture nette dans les listes et les formulaires.</p>
+    </article>
+    <article class="change">
+      <span class="n">03</span>
+      <h4>Moins de bruit, plus de structure</h4>
+      <p>Ombres quasi supprimées, bordures d’un pixel, une seule couleur d’action. La hiérarchie remplace les effets.</p>
+    </article>
+    <article class="change">
+      <span class="n">04</span>
+      <h4>Pensé pour le pouce</h4>
+      <p>Navigation basse, actions rapides en haut de l’accueil, boutons de 44 à 52 px, filtres accessibles et enregistrement fixe.</p>
+    </article>
+    <article class="change">
+      <span class="n">05</span>
+      <h4>Des icônes partout</h4>
+      <p>Chaque catégorie, réglage, budget et action possède un pictogramme cohérent. On reconnaît avant de lire.</p>
+    </article>
+    <article class="change">
+      <span class="n">06</span>
+      <h4>Le sombre reste chaleureux</h4>
+      <p>Pas de bleu nuit froid : un encre/braise profond, avec les mêmes accents forêt, brique et ocre.</p>
+    </article>
+  </div>
+</section>
+
+<section class="changes">
+  <h2>Ce qui a évolué en v2</h2>
+  <div class="change-grid">
+    <article class="change"><span class="n">A</span><h4>Texte lisible</h4><p>Plus aucun texte sous 10 px : les libellés courants passent à 11–12 px, les montants gardent leur poids.</p></article>
+    <article class="change"><span class="n">B</span><h4>Contraste AA</h4><p>Le gris secondaire est assombri (clair) ou éclairci (sombre) pour dépasser 4,5:1 sur le papier et sur l’encre.</p></article>
+    <article class="change"><span class="n">C</span><h4>Chiffres cohérents</h4><p>Budget Maison = dépenses / budget (43 %), dates alignées sur le mercredi 14 octobre, écritures triées par jour, graphique daté en mois.</p></article>
+    <article class="change"><span class="n">D</span><h4>Écrans qui défilent</h4><p>Chaque écran scrolle avec un fondu en bas ; la connexion utilise de vrais champs, avec focus visible.</p></article>
+    <article class="change"><span class="n">E</span><h4>Interactions de base</h4><p>Bascule clair/sombre globale, masquage des montants, mot de passe, dépense/revenu, catégories, filtres et répétition.</p></article>
+    <article class="change"><span class="n">F</span><h4>Accessibilité &amp; état vide</h4><p>Boutons ≥ 44 px avec libellés, onglet actif annoncé, graphiques décrits, et un écran « cahier vide » ajouté.</p></article>
+  </div>
+</section>
+
+<p class="foot-note">
+  Maquette interactive · écrans 390 × 844 · police Fraunces & Manrope · aucune modification du code Flutter à ce stade.
+</p>
+
+
+<script>
+(function () {
+  var phones = [].slice.call(document.querySelectorAll('.phone'));
+  var wasDark = phones.map(function (p) { return p.classList.contains('dark'); });
+  var tt = document.getElementById('themeToggle');
+  tt.addEventListener('click', function () {
+    var on = tt.getAttribute('aria-pressed') !== 'true';
+    tt.setAttribute('aria-pressed', on);
+    tt.textContent = on ? 'Rétablir les thèmes' : 'Tout en sombre';
+    phones.forEach(function (p, i) {
+      if (on) p.classList.add('dark'); else if (!wasDark[i]) p.classList.remove('dark');
+    });
+  });
+
+  function setIcon(btn, id) { var u = btn.querySelector('use'); if (u) u.setAttribute('href', '#' + id); }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.phone button');
+    if (!b) return;
+    var phone = b.closest('.phone');
+
+    if (b.hasAttribute('data-pwd')) {
+      var inp = phone.querySelector('[data-pwd-input]');
+      var show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      b.setAttribute('aria-label', show ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+      setIcon(b, show ? 'i-eye-off' : 'i-eye');
+    } else if (b.classList.contains('eye')) {
+      var masked = phone.classList.toggle('mask');
+      b.setAttribute('aria-label', masked ? 'Afficher les montants' : 'Masquer les montants');
+      setIcon(b, masked ? 'i-eye-off' : 'i-eye');
+    } else if (b.closest('.seg')) {
+      var income = b.classList.contains('income');
+      [].forEach.call(b.parentNode.children, function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+      phone.classList.toggle('income', income);
+      var k = phone.querySelector('.amount-box .kind'); if (k) k.textContent = income ? 'Revenu' : 'Dépense';
+      var sv = phone.querySelector('[data-save]'); if (sv) sv.textContent = income ? 'Enregistrer le revenu' : 'Enregistrer la dépense';
+    } else if (b.classList.contains('chip')) {
+      [].forEach.call(b.parentNode.children, function (x) { x.classList.toggle('on', x === b); });
+    } else if (b.classList.contains('cat-tile')) {
+      [].forEach.call(b.parentNode.children, function (x) { x.classList.toggle('on', x === b); });
+    } else if (b.classList.contains('switch')) {
+      var on = b.classList.toggle('on');
+      b.setAttribute('aria-checked', on);
+    }
+  });
+})();
+</script>
+</body>
+</html>

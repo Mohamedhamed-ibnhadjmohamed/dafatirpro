@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+
+import '../../core/app_theme.dart';
 import '../../core/country_provider.dart';
-import '../../core/locale_provider.dart';
-import '../../core/session_provider.dart';
 import '../../core/data/countries.dart';
 import '../../core/helpers/country_helper.dart';
+import '../../core/locale_provider.dart';
+import '../../core/session_provider.dart';
 import '../../l10n/app_localizations.dart';
+import '../widgets/carnet_ui.dart';
+import '../widgets/dashboard_widgets.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -27,10 +31,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _next() {
-    _controller.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
+    _controller.nextPage(
+      duration: const Duration(milliseconds: 280),
+      curve: Curves.easeOutCubic,
+    );
   }
 
-  void _done() async {
+  Future<void> _done() async {
     final session = context.read<SessionProvider>();
     final localeProvider = context.read<LocaleProvider>();
     final countryProvider = context.read<CountryProvider>();
@@ -48,110 +55,142 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
+    final palette = context.palette;
     final l10n = AppLocalizations.of(context);
+
     return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: palette.paper,
       body: SafeArea(
-        child: Column(
-          children: [
-            Align(
-              alignment: Alignment.topRight,
-              child: TextButton(
-                onPressed: _skip,
-                child: Text(l10n.skip, style: TextStyle(color: cs.primary)),
-              ),
-            ),
-            Expanded(
-              child: PageView(
-                controller: _controller,
-                onPageChanged: (i) => setState(() => _page = i),
-                children: _buildPages(l10n, cs),
-              ),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(_totalPages, (i) => _dot(i == _page, cs)),
-            ),
-            const SizedBox(height: 32),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: cs.primary,
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                  ),
-                  onPressed: _page < _totalPages - 1 ? _next : _done,
-                  child: Text(
-                    _page < _totalPages - 1 ? l10n.next : l10n.start,
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 760),
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 12, 0),
+                  child: Row(
+                    children: [
+                      const BrandMark(size: 32),
+                      const SizedBox(width: 9),
+                      Text(
+                        'Dafatir',
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                              fontSize: 16,
+                            ),
+                      ),
+                      const SizedBox(width: 5),
+                      const ProBadge(),
+                      const Spacer(),
+                      TextButton(
+                        onPressed: _skip,
+                        style: TextButton.styleFrom(
+                          foregroundColor: palette.ink3,
+                          minimumSize: const Size(0, 44),
+                        ),
+                        child: Text(l10n.skip),
+                      ),
+                    ],
                   ),
                 ),
-              ),
+                Expanded(
+                  child: PageView(
+                    controller: _controller,
+                    onPageChanged: (i) => setState(() => _page = i),
+                    children: _buildPages(l10n, palette),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 6, 24, 12),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: List.generate(
+                          _totalPages,
+                          (i) => _Dot(active: i == _page),
+                        ),
+                      ),
+                      const SizedBox(height: 18),
+                      PrimaryButton(
+                        label: _page < _totalPages - 1
+                            ? l10n.next
+                            : l10n.start,
+                        onPressed:
+                            _page < _totalPages - 1 ? _next : _done,
+                        icon: _page < _totalPages - 1
+                            ? Icons.arrow_forward_rounded
+                            : Icons.check_rounded,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 24),
-          ],
+          ),
         ),
       ),
     );
   }
 
-  List<Widget> _buildPages(AppLocalizations l10n, ColorScheme cs) {
+  List<Widget> _buildPages(AppLocalizations l10n, AppPalette palette) {
     return [
-      _OnboardingPage(
+      _FeaturePage(
         data: _OnboardingData(
-          icon: Icons.account_balance_wallet_rounded,
+          icon: Icons.account_balance_wallet_outlined,
           title: l10n.onboardingTitle1,
           desc: l10n.onboardingDesc1,
         ),
-        cs: cs,
+        color: palette.forest,
       ),
-      _OnboardingPage(
+      _FeaturePage(
         data: _OnboardingData(
-          icon: Icons.bar_chart_rounded,
+          icon: Icons.insights_outlined,
           title: l10n.onboardingTitle2,
           desc: l10n.onboardingDesc2,
         ),
-        cs: cs,
+        color: palette.ochre,
       ),
-      _OnboardingPage(
+      _FeaturePage(
         data: _OnboardingData(
-          icon: Icons.security_rounded,
+          icon: Icons.shield_outlined,
           title: l10n.onboardingTitle3,
           desc: l10n.onboardingDesc3,
         ),
-        cs: cs,
+        color: palette.accent,
       ),
-      _OnboardingLangPage(
-        cs: cs,
+      _LanguagePage(
         selectedLangCode: _selectedLangCode,
         onChanged: (code) {
           context.read<LocaleProvider>().setLocale(Locale(code));
           setState(() => _selectedLangCode = code);
         },
       ),
-      _OnboardingCountryPage(
-        cs: cs,
+      _CountryPage(
         selectedCode: _selectedCountryCode,
         langCode: _selectedLangCode,
         onChanged: (code) => setState(() => _selectedCountryCode = code),
       ),
     ];
   }
+}
 
-  Widget _dot(bool active, ColorScheme cs) {
+class _Dot extends StatelessWidget {
+  final bool active;
+
+  const _Dot({required this.active});
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 200),
-      margin: const EdgeInsets.symmetric(horizontal: 4),
-      height: 8,
-      width: active ? 24 : 8,
+      duration: const Duration(milliseconds: 220),
+      margin: const EdgeInsets.symmetric(horizontal: 3.5),
+      height: 6,
+      width: active ? 22 : 6,
       decoration: BoxDecoration(
-        color: active ? cs.primary : cs.onSurface.withValues(alpha: 0.2),
-        borderRadius: BorderRadius.circular(4),
+        color: active ? palette.accent : palette.rule,
+        borderRadius: BorderRadius.circular(99),
       ),
     );
   }
@@ -161,165 +200,368 @@ class _OnboardingData {
   final IconData icon;
   final String title;
   final String desc;
-  const _OnboardingData({required this.icon, required this.title, required this.desc});
+
+  const _OnboardingData({
+    required this.icon,
+    required this.title,
+    required this.desc,
+  });
 }
 
-class _OnboardingPage extends StatelessWidget {
+/// Page d'introduction avec une illustration de page de carnet.
+class _FeaturePage extends StatelessWidget {
   final _OnboardingData data;
-  final ColorScheme cs;
-  const _OnboardingPage({required this.data, required this.cs});
+  final Color color;
+
+  const _FeaturePage({required this.data, required this.color});
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 40),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            height: 120,
-            width: 120,
-            decoration: BoxDecoration(
-              color: cs.primary.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(30),
-            ),
-            child: Icon(data.icon, size: 60, color: cs.primary),
+    final palette = context.palette;
+    final text = Theme.of(context).textTheme;
+
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(26, 14, 26, 20),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight - 34),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              _NotebookIllustration(icon: data.icon, color: color),
+              const SizedBox(height: 30),
+              Text(
+                data.title,
+                textAlign: TextAlign.center,
+                style: text.displaySmall?.copyWith(
+                  fontSize: 30,
+                  height: 1.1,
+                ),
+              ),
+              const SizedBox(height: 12),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 360),
+                child: Text(
+                  data.desc,
+                  textAlign: TextAlign.center,
+                  style: text.bodyLarge?.copyWith(
+                    color: palette.ink2,
+                    fontSize: 13,
+                    height: 1.6,
+                  ),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 32),
-          Text(data.title, style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: cs.onSurface),
-               textAlign: TextAlign.center),
-          const SizedBox(height: 12),
-          Text(data.desc, style: TextStyle(fontSize: 15, color: cs.onSurface.withValues(alpha: 0.6)),
-               textAlign: TextAlign.center),
-        ],
+        ),
       ),
     );
   }
 }
 
-class _OnboardingLangPage extends StatelessWidget {
-  final ColorScheme cs;
+/// Faux feuillet ligné, avec l'icône de la fonction au centre.
+class _NotebookIllustration extends StatelessWidget {
+  final IconData icon;
+  final Color color;
+
+  const _NotebookIllustration({required this.icon, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 400),
+      child: AspectRatio(
+        aspectRatio: 1.55,
+        child: Container(
+          decoration: BoxDecoration(
+            color: palette.card,
+            borderRadius: BorderRadius.circular(26),
+            border: Border.all(color: palette.rule),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: CustomPaint(
+            painter: _PageLinesPainter(
+              lineColor: palette.rule.withValues(alpha: 0.7),
+              marginColor: color.withValues(alpha: 0.35),
+              marginOnRight: isRtl,
+            ),
+            child: Stack(
+              children: [
+                Positioned(
+                  top: 16,
+                  left: isRtl ? null : 20,
+                  right: isRtl ? 20 : null,
+                  child: Container(
+                    width: 44,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: color.withValues(alpha: 0.55),
+                      borderRadius: BorderRadius.circular(99),
+                    ),
+                  ),
+                ),
+                Center(
+                  child: Container(
+                    width: 82,
+                    height: 82,
+                    decoration: BoxDecoration(
+                      color: color.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(26),
+                      border: Border.all(
+                        color: color.withValues(alpha: 0.22),
+                      ),
+                    ),
+                    child: Icon(icon, size: 38, color: color),
+                  ),
+                ),
+                Positioned(
+                  bottom: 18,
+                  left: 20,
+                  right: 20,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        flex: 5,
+                        child: Container(
+                          height: 7,
+                          decoration: BoxDecoration(
+                            color: palette.paperDeep,
+                            borderRadius: BorderRadius.circular(99),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        flex: 3,
+                        child: Container(
+                          height: 7,
+                          decoration: BoxDecoration(
+                            color: palette.paperDeep,
+                            borderRadius: BorderRadius.circular(99),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PageLinesPainter extends CustomPainter {
+  final Color lineColor;
+  final Color marginColor;
+  final bool marginOnRight;
+
+  const _PageLinesPainter({
+    required this.lineColor,
+    required this.marginColor,
+    required this.marginOnRight,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final line = Paint()
+      ..color = lineColor
+      ..strokeWidth = 1;
+    for (var y = 52.0; y < size.height - 26; y += 24) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), line);
+    }
+    final margin = Paint()
+      ..color = marginColor
+      ..strokeWidth = 1.5;
+    final x = marginOnRight ? size.width - 28 : 28.0;
+    canvas.drawLine(Offset(x, 0), Offset(x, size.height), margin);
+  }
+
+  @override
+  bool shouldRepaint(covariant _PageLinesPainter oldDelegate) =>
+      oldDelegate.lineColor != lineColor ||
+      oldDelegate.marginColor != marginColor ||
+      oldDelegate.marginOnRight != marginOnRight;
+}
+
+/// Choix de la langue, présenté comme un sommaire de carnet.
+class _LanguagePage extends StatelessWidget {
   final String selectedLangCode;
   final ValueChanged<String> onChanged;
 
-  const _OnboardingLangPage({
-    required this.cs,
+  const _LanguagePage({
     required this.selectedLangCode,
     required this.onChanged,
   });
 
-  static const _langs = [
-    _LangData('fr', 'Français', '🇫🇷'),
-    _LangData('en', 'English', '🇬🇧'),
-    _LangData('ar', 'العربية', '🇸🇦'),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final l10n = AppLocalizations.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 40),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.language_rounded, size: 60, color: cs.primary),
-          const SizedBox(height: 24),
-          Text(l10n.chooseLanguage, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-               textAlign: TextAlign.center),
-          const SizedBox(height: 24),
-          ..._langs.map((lang) => Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: _LangTile(
-              cs: cs,
-              lang: lang,
-              selected: lang.code == selectedLangCode,
-              onTap: () => onChanged(lang.code),
-            ),
-          )),
-        ],
+    final text = Theme.of(context).textTheme;
+    final langs = [
+      ('fr', l10n.french, '🇫🇷'),
+      ('en', l10n.english, '🇬🇧'),
+      ('ar', l10n.arabic, '🇸🇦'),
+    ];
+
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(26, 16, 26, 20),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight - 36),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              IconBadge(
+                icon: Icons.translate_rounded,
+                color: palette.ochre,
+                size: 54,
+                iconSize: 26,
+              ),
+              const SizedBox(height: 18),
+              Text(
+                l10n.chooseLanguage,
+                textAlign: TextAlign.center,
+                style: text.displaySmall?.copyWith(
+                  fontSize: 27,
+                  height: 1.15,
+                ),
+              ),
+              const SizedBox(height: 22),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 420),
+                child: Column(
+                  children: langs
+                      .map(
+                        (lang) => Padding(
+                          padding: const EdgeInsets.only(bottom: 9),
+                          child: _SelectTile(
+                            leading: Text(
+                              lang.$3,
+                              style: const TextStyle(fontSize: 23),
+                            ),
+                            label: lang.$2,
+                            selected: lang.$1 == selectedLangCode,
+                            onTap: () => onChanged(lang.$1),
+                          ),
+                        ),
+                      )
+                      .toList(),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
 }
 
-class _LangData {
-  final String code;
-  final String name;
-  final String flag;
-  const _LangData(this.code, this.name, this.flag);
-}
-
-class _LangTile extends StatelessWidget {
-  final ColorScheme cs;
-  final _LangData lang;
+class _SelectTile extends StatelessWidget {
+  final Widget leading;
+  final String label;
   final bool selected;
   final VoidCallback onTap;
 
-  const _LangTile({
-    required this.cs,
-    required this.lang,
+  const _SelectTile({
+    required this.leading,
+    required this.label,
     required this.selected,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    final palette = context.palette;
+    return Semantics(
+      selected: selected,
+      button: true,
+      label: label,
       onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-        decoration: BoxDecoration(
-          color: selected ? cs.primary.withValues(alpha: 0.1) : cs.surface,
+      excludeSemantics: true,
+      child: Material(
+        color: selected ? palette.accentSoft : palette.card,
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: selected ? cs.primary : cs.outlineVariant,
-            width: selected ? 2 : 1,
+          side: BorderSide(
+            color: selected ? palette.accent : palette.rule,
+            width: selected ? 1.4 : 1,
           ),
         ),
-        child: Row(
-          children: [
-            Text(lang.flag, style: const TextStyle(fontSize: 28)),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Text(
-                lang.name,
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: selected ? FontWeight.bold : FontWeight.normal,
-                  color: selected ? cs.primary : cs.onSurface,
-                ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: SizedBox(
+            height: 60,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 15),
+              child: Row(
+                children: [
+                  leading,
+                  const SizedBox(width: 13),
+                  Expanded(
+                    child: Text(
+                      label,
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                            color: selected
+                                ? palette.accentInk
+                                : palette.ink,
+                            fontSize: 13.5,
+                            fontWeight: selected
+                                ? FontWeight.w800
+                                : FontWeight.w600,
+                          ),
+                    ),
+                  ),
+                  if (selected)
+                    Container(
+                      width: 22,
+                      height: 22,
+                      decoration: BoxDecoration(
+                        color: palette.accent,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.check_rounded,
+                        size: 14,
+                        color: palette.onAccent,
+                      ),
+                    ),
+                ],
               ),
             ),
-            if (selected)
-              Icon(Icons.check_circle, color: cs.primary, size: 24),
-          ],
+          ),
         ),
       ),
     );
   }
 }
 
-class _OnboardingCountryPage extends StatefulWidget {
-  final ColorScheme cs;
+/// Choix du pays avec recherche locale.
+class _CountryPage extends StatefulWidget {
   final String selectedCode;
   final String langCode;
   final ValueChanged<String> onChanged;
 
-  const _OnboardingCountryPage({
-    required this.cs,
+  const _CountryPage({
     required this.selectedCode,
     required this.langCode,
     required this.onChanged,
   });
 
   @override
-  State<_OnboardingCountryPage> createState() => _OnboardingCountryPageState();
+  State<_CountryPage> createState() => _CountryPageState();
 }
 
-class _OnboardingCountryPageState extends State<_OnboardingCountryPage> {
+class _CountryPageState extends State<_CountryPage> {
   final _searchCtrl = TextEditingController();
+  final _listCtrl = ScrollController();
   List<CountryEntry> _all = [];
   List<CountryEntry> _filtered = [];
 
@@ -329,12 +571,24 @@ class _OnboardingCountryPageState extends State<_OnboardingCountryPage> {
     _all = CountryData.all;
     _filtered = _all;
     _searchCtrl.addListener(_onSearch);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_listCtrl.hasClients) return;
+      final index =
+          _filtered.indexWhere((country) => country.code == widget.selectedCode);
+      if (index <= 0) return;
+      final target = (index * 55.0 - 110).clamp(
+        0.0,
+        _listCtrl.position.maxScrollExtent,
+      );
+      _listCtrl.jumpTo(target);
+    });
   }
 
   @override
   void dispose() {
     _searchCtrl.removeListener(_onSearch);
     _searchCtrl.dispose();
+    _listCtrl.dispose();
     super.dispose();
   }
 
@@ -344,7 +598,8 @@ class _OnboardingCountryPageState extends State<_OnboardingCountryPage> {
       _filtered = q.isEmpty
           ? _all
           : _all.where((c) {
-              final name = CountryHelper.localizedName(c.code, widget.langCode).toLowerCase();
+              final name = CountryHelper.localizedName(c.code, widget.langCode)
+                  .toLowerCase();
               return name.contains(q) || c.code.toLowerCase().contains(q);
             }).toList();
     });
@@ -352,46 +607,132 @@ class _OnboardingCountryPageState extends State<_OnboardingCountryPage> {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
+      padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
       child: Column(
         children: [
-          Icon(Icons.flag_rounded, size: 60, color: widget.cs.primary),
-          const SizedBox(height: 16),
-          Text(l10n.chooseCountry, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-               textAlign: TextAlign.center),
-          const SizedBox(height: 16),
+          Row(
+            children: [
+              IconBadge(
+                icon: Icons.public_rounded,
+                color: palette.forest,
+                size: 42,
+                iconSize: 21,
+              ),
+              const SizedBox(width: 11),
+              Expanded(
+                child: Text(
+                  l10n.chooseCountry,
+                  style: text.headlineSmall?.copyWith(fontSize: 23),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
           TextField(
             controller: _searchCtrl,
+            style: text.bodyMedium,
             decoration: InputDecoration(
               hintText: l10n.search,
-              prefixIcon: const Icon(Icons.search),
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              prefixIcon: const Icon(Icons.search_rounded, size: 20),
+              isDense: true,
               filled: true,
-              fillColor: widget.cs.surface,
+              fillColor: palette.card,
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14),
+                borderSide: BorderSide(color: palette.rule),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14),
+                borderSide: BorderSide(color: palette.accent, width: 1.4),
+              ),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           Expanded(
-            child: _filtered.isEmpty
-                ? Center(child: Text(l10n.noData, style: TextStyle(color: widget.cs.onSurface.withValues(alpha: 0.38))))
-                : ListView.separated(
-                    itemCount: _filtered.length,
-                    separatorBuilder: (_, _) => const Divider(height: 1),
-                    itemBuilder: (context, index) {
-                      final entry = _filtered[index];
-                      final selected = entry.code == widget.selectedCode;
-                      final name = CountryHelper.localizedName(entry.code, widget.langCode);
-                      return ListTile(
-                        leading: Text(CountryHelper.getFlagEmoji(entry.code), style: const TextStyle(fontSize: 28)),
-                        title: Text(name),
-                        trailing: selected ? Icon(Icons.check_circle, color: widget.cs.primary) : null,
-                        onTap: () => widget.onChanged(entry.code),
-                      );
-                    },
-                  ),
+            child: Container(
+              decoration: BoxDecoration(
+                color: palette.card,
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: palette.rule),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: _filtered.isEmpty
+                  ? Center(
+                      child: Text(
+                        l10n.noData,
+                        style: text.bodySmall?.copyWith(
+                          color: palette.ink3,
+                        ),
+                      ),
+                    )
+                  : ListView.separated(
+                      controller: _listCtrl,
+                      padding: EdgeInsets.zero,
+                      itemCount: _filtered.length,
+                      separatorBuilder: (_, _) => Divider(
+                        height: 1,
+                        indent: 54,
+                        endIndent: 14,
+                        color: palette.rule,
+                      ),
+                      itemBuilder: (context, index) {
+                        final entry = _filtered[index];
+                        final selected = entry.code == widget.selectedCode;
+                        final name = CountryHelper.localizedName(
+                          entry.code,
+                          widget.langCode,
+                        );
+                        return InkWell(
+                          onTap: () => widget.onChanged(entry.code),
+                          child: SizedBox(
+                            height: 54,
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 14),
+                              child: Row(
+                                children: [
+                                  Text(
+                                    CountryHelper.getFlagEmoji(entry.code),
+                                    style: const TextStyle(fontSize: 21),
+                                  ),
+                                  const SizedBox(width: 11),
+                                  Expanded(
+                                    child: Text(
+                                      name,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: text.titleSmall?.copyWith(
+                                        fontSize: 12.5,
+                                        fontWeight: selected
+                                            ? FontWeight.w800
+                                            : FontWeight.w500,
+                                        color: selected
+                                            ? palette.accentInk
+                                            : palette.ink,
+                                      ),
+                                    ),
+                                  ),
+                                  if (selected)
+                                    Icon(
+                                      Icons.check_circle_rounded,
+                                      size: 19,
+                                      color: palette.accent,
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+            ),
           ),
         ],
       ),

@@ -8,11 +8,15 @@ class SessionProvider extends ChangeNotifier {
   final SessionManager _manager;
   SessionProvider(this._manager);
 
-  /// Vrai si l'utilisateur est connecté.
+  /// Vrai si l'utilisateur est connecté avec un vrai compte.
   bool get isLoggedIn => _manager.isLoggedIn;
+  /// Vrai si l'application est utilisée en mode local, sans compte.
+  bool get isGuest => _manager.isGuest;
+  /// Vrai si l'utilisateur a accès à l'application (compte ou mode local).
+  bool get hasActiveSession => _manager.hasActiveSession;
   /// Vrai si l'onboarding est terminé.
   bool get isOnboardingDone => _manager.isOnboardingDone;
-  /// Identifiant de l'utilisateur courant.
+  /// Identifiant du profil utilisé (compte ou profil local).
   int? get currentUserId => _manager.currentUserId;
   /// Vrai si l'utilisateur courant est administrateur.
   bool get isCurrentUserAdmin => _manager.isCurrentUserAdmin;
@@ -20,6 +24,12 @@ class SessionProvider extends ChangeNotifier {
   /// Sauvegarde la session et notifie les widgets.
   Future<void> saveSession(User user) async {
     await _manager.saveSession(user);
+    notifyListeners();
+  }
+
+  /// Démarre une session locale (sans compte) et notifie les widgets.
+  Future<void> startGuestSession(int userId) async {
+    await _manager.startGuestSession(userId);
     notifyListeners();
   }
 
@@ -34,8 +44,8 @@ class SessionProvider extends ChangeNotifier {
     await _manager.clearSession();
     notifyListeners();
     // Déclenche le refreshListenable du GoRouter après que les widgets
-    // ont été notifiés et ont relu isLoggedIn = false
-    _manager.isLoggedInNotifier.value = false;
+    // ont été notifiés et ont relu hasActiveSession = false
+    _manager.sessionNotifier.value = false;
   }
 
   /// Marque l'onboarding comme terminé et notifie les widgets.

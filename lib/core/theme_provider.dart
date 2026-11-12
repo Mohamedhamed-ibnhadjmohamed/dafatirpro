@@ -7,7 +7,7 @@ class ThemeProvider extends ChangeNotifier {
   final SessionManager _manager;
   ThemeProvider(this._manager);
 
-  ThemeMode _mode = ThemeMode.dark;
+  ThemeMode _mode = ThemeMode.light;
 
   /// Mode de thème courant (sombre par défaut).
   ThemeMode get mode => _mode;

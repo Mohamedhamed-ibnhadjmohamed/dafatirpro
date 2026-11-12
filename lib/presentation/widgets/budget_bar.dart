@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../../core/app_theme.dart';
+import '../../core/formatters.dart';
 import '../../l10n/app_localizations.dart';
 
 class BudgetBar extends StatelessWidget {
@@ -18,36 +20,47 @@ class BudgetBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
     final ratio = budget > 0 ? (expense / budget).clamp(0.0, 1.0) : 0.0;
     final overBudget = expense > budget;
-    final textColor = light ? Colors.white70 : null;
-    final valueColor = overBudget ? AppColors.danger : AppColors.success;
+    final valueColor = overBudget ? palette.brick : palette.forest;
+
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           children: [
             Expanded(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(6),
-                child: LinearProgressIndicator(
-                  value: ratio,
-                  minHeight: 8,
-                  backgroundColor: light ? Colors.white.withValues(alpha: 0.25) : null,
-                  valueColor: AlwaysStoppedAnimation(valueColor),
+              child: Text(
+                l10n.monthlyBudget,
+                style: text.bodySmall?.copyWith(
+                  color: palette.ink2,
+                  fontSize: 10.5,
                 ),
               ),
             ),
-            const SizedBox(width: 10),
             Text(
-              '${(ratio * 100).toStringAsFixed(0)}%',
-              style: TextStyle(color: textColor ?? Colors.grey, fontSize: 12),
+              '${(ratio * 100).toStringAsFixed(0)}% · '
+              '${formatMoney(expense)} / ${formatMoney(budget)} $currency',
+              style: text.labelSmall?.copyWith(
+                color: overBudget ? palette.brick : palette.ink2,
+                fontSize: 10,
+                letterSpacing: 0,
+              ),
             ),
           ],
         ),
-        Text(
-          '${l10n.budget}: ${budget.toStringAsFixed(2)} $currency',
-          style: TextStyle(color: textColor?.withValues(alpha: 0.85) ?? Colors.grey, fontSize: 11),
+        const SizedBox(height: 7),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(99),
+          child: LinearProgressIndicator(
+            value: ratio,
+            minHeight: 6,
+            backgroundColor: palette.paperDeep,
+            valueColor: AlwaysStoppedAnimation(valueColor),
+          ),
         ),
       ],
     );

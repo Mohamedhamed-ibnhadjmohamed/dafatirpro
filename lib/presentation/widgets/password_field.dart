@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
+
 import '../../core/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Champ de saisie de mot de passe avec bascule d'affichage/masquage du texte.
 class PasswordField extends StatefulWidget {
   final TextEditingController controller;
   final String label;
   final String? Function(String?)? validator;
+  final TextInputAction? textInputAction;
 
   const PasswordField({
     super.key,
     required this.controller,
     this.label = '',
     this.validator,
+    this.textInputAction,
   });
 
   @override
@@ -24,46 +28,30 @@ class _PasswordFieldState extends State<PasswordField> {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
+    final palette = context.palette;
+    final l10n = AppLocalizations.of(context);
 
     return TextFormField(
       controller: widget.controller,
       obscureText: _obscure,
-      style: TextStyle(color: cs.onSurface),
+      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+        color: palette.ink,
+        fontSize: 14,
+      ),
       validator: widget.validator,
+      textInputAction: widget.textInputAction,
       decoration: InputDecoration(
         labelText: widget.label,
-        labelStyle: TextStyle(color: cs.onSurface.withValues(alpha: 0.6)),
-        // Icône de cadenas en préfixe
-        prefixIcon: Icon(Icons.lock_outline, color: cs.onSurface.withValues(alpha: 0.54)),
-        // Bouton pour afficher/masquer le mot de passe
+        prefixIcon: const Icon(Icons.lock_outline_rounded, size: 19),
         suffixIcon: IconButton(
+          tooltip: _obscure ? l10n.showPassword : l10n.hidePassword,
           icon: Icon(
-            _obscure ? Icons.visibility_off : Icons.visibility,
-            color: cs.onSurface.withValues(alpha: 0.38),
+            _obscure
+                ? Icons.visibility_outlined
+                : Icons.visibility_off_outlined,
+            size: 19,
           ),
           onPressed: () => setState(() => _obscure = !_obscure),
-        ),
-        filled: true,
-        fillColor: cs.surface,
-        // Bordure par défaut invisible
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.md),
-          borderSide: BorderSide.none,
-        ),
-        // Bordure au focus
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.md),
-          borderSide: BorderSide(color: cs.secondary),
-        ),
-        // Bordure en cas d'erreur
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.md),
-          borderSide: const BorderSide(color: Colors.redAccent),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.md),
-          borderSide: const BorderSide(color: Colors.redAccent),
         ),
       ),
     );

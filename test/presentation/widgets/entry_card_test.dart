@@ -48,7 +48,7 @@ void main() {
           isRecurring: true,
         ),
       ));
-      expect(find.byIcon(Icons.repeat), findsOneWidget);
+      expect(find.byIcon(Icons.repeat_rounded), findsOneWidget);
     });
 
     testWidgets('calls onEdit and onDelete', (tester) async {
@@ -65,7 +65,7 @@ void main() {
         ),
       ));
 
-      await tester.tap(find.textContaining('30.0'));
+      await tester.tap(find.textContaining('30'));
       expect(edited, true);
     });
 

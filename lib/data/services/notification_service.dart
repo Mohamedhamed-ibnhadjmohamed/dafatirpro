@@ -1,7 +1,10 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import '../../core/exceptions.dart';
+import '../../core/formatters.dart';
 import '../../core/logger_service.dart';
 import '../../core/session_manager.dart';
+import '../../l10n/app_localizations.dart';
 import '../models/entry.dart';
 import '../repositories/entry_repository.dart';
 
@@ -13,6 +16,10 @@ class NotificationService {
   static const _tag = 'NotificationService';
   final _plugin = FlutterLocalNotificationsPlugin();
   bool _initialized = false;
+
+  /// Chaînes localisées selon la langue enregistrée dans la session.
+  AppLocalizations get _l10n =>
+      AppLocalizations(Locale(SessionManager.instance.localeCode ?? 'fr'));
 
   Future<void> init() async {
     if (_initialized) return;
@@ -39,11 +46,11 @@ class NotificationService {
     required RecurrenceFrequency frequency,
   }) async {
     try {
+      final l10n = _l10n;
       final androidDetails = AndroidNotificationDetails(
         'recurring_entries',
-        // TODO: i18n
-        'Écritures récurrentes',
-        channelDescription: 'Rappels pour les écritures récurrentes',
+        l10n.notificationChannel,
+        channelDescription: l10n.notificationChannelDescription,
         importance: Importance.high,
         priority: Priority.high,
       );
@@ -99,15 +106,16 @@ class NotificationService {
       final repo = EntryRepository();
       final entries = await repo.getRecurringEntries(uid);
       final currency = SessionManager.instance.currencyCode ?? 'DT';
+      final l10n = _l10n;
       for (final e in entries) {
         if (e.id == null) continue;
+        final kind = e.type == EntryType.income ? l10n.income : l10n.expense;
         await scheduleRecurring(
           entryId: e.id!,
-          // TODO: i18n
-          title: 'Écriture récurrente',
-          body: '${e.type == EntryType.income ? 'Revenu' : 'Dépense'} de ${e.amount.toStringAsFixed(2)} $currency${e.description != null ? ' - ${e.description}' : ''}',
+          title: l10n.recurringEntryNotification,
+          body:
+              '$kind · ${moneyWithCurrency(e.amount, currency)}${e.description != null ? ' - ${e.description}' : ''}',
           frequency: e.frequency ?? RecurrenceFrequency.monthly,
-
         );
       }
     } catch (e, st) {

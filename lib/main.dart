@@ -12,6 +12,8 @@ import 'core/pro_manager.dart';
 import 'core/pro_provider.dart';
 import 'core/router.dart';
 import 'l10n/app_localizations.dart';
+import 'core/logger_service.dart';
+import 'data/repositories/user_repository.dart';
 import 'data/services/notification_service.dart';
 
 /// Point d'entrée de l'application. Initialise le binding Flutter,
@@ -20,6 +22,16 @@ import 'data/services/notification_service.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SessionManager.instance.init();
+  // En mode local, on garantit que le profil interne existe toujours
+  // (par exemple après la restauration d'une sauvegarde).
+  if (SessionManager.instance.isGuest) {
+    try {
+      final localUserId = await UserRepository().ensureLocalUser();
+      await SessionManager.instance.updateGuestUserId(localUserId);
+    } catch (e, st) {
+      LoggerService.instance.error('guest profile init failed', tag: 'main', error: e, stackTrace: st);
+    }
+  }
   await NotificationService.instance.init();
   await NotificationService.instance.syncRecurringEntries();
   final theme = ThemeProvider(SessionManager.instance);
@@ -52,8 +64,23 @@ void main() async {
 
 /// Widget racine de l'application DafatirPro.
 /// Utilise un seul GoRouter avec ShellRoute + refreshListenable pour la navigation.
-class DafatirProApp extends StatelessWidget {
+class DafatirProApp extends StatefulWidget {
   const DafatirProApp({super.key});
+
+  @override
+  State<DafatirProApp> createState() => _DafatirProAppState();
+}
+
+class _DafatirProAppState extends State<DafatirProApp> {
+  /// Le routeur doit survivre aux changements de thème, de langue, de devise, etc.
+  late final _router = createRouter();
+
+  @override
+  void dispose() {
+    _router.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final themeMode = context.watch<ThemeProvider>().mode;
@@ -65,7 +92,7 @@ class DafatirProApp extends StatelessWidget {
       themeMode: themeMode,
       locale: locale,
       title: 'DafatirPro / دفاتر برو',
-      routerConfig: createRouter(),
+      routerConfig: _router,
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,

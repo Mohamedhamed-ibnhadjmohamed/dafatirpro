@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+
 import '../../core/app_theme.dart';
+import '../../core/currency_provider.dart';
 import '../../core/entry_categories.dart';
 import '../../core/feedback_helper.dart';
+import '../../core/formatters.dart';
 import '../../data/models/entry.dart';
 import '../../data/repositories/entry_repository.dart';
+import '../../data/repositories/ledger_repository.dart';
 import '../../data/services/notification_service.dart';
 import '../../l10n/app_localizations.dart';
+import '../widgets/carnet_ui.dart';
 import '../widgets/dashboard_widgets.dart';
 
 class AddEntryScreen extends StatefulWidget {
@@ -28,7 +35,9 @@ class _AddEntryScreenState extends State<AddEntryScreen> {
   bool _isRecurring = false;
   RecurrenceFrequency _frequency = RecurrenceFrequency.monthly;
   String? _category;
+  String? _ledgerName;
   final _repo = EntryRepository();
+  final _ledgerRepo = LedgerRepository();
 
   static const _frequencies = RecurrenceFrequency.values;
 
@@ -40,12 +49,20 @@ class _AddEntryScreenState extends State<AddEntryScreen> {
     if (_isEditing) {
       final e = widget.entry!;
       _type = e.type;
-      _amountCtrl.text = e.amount.toStringAsFixed(2);
+      _amountCtrl.text = e.amount.toStringAsFixed(2).replaceAll('.', ',');
       _descCtrl.text = e.description ?? '';
       _selectedDate = e.date;
       _isRecurring = e.isRecurring;
       _frequency = e.frequency ?? RecurrenceFrequency.monthly;
       _category = e.category;
+    }
+    _loadLedgerName();
+  }
+
+  Future<void> _loadLedgerName() async {
+    final ledger = await _ledgerRepo.getLedgerById(widget.ledgerId);
+    if (ledger != null && mounted) {
+      setState(() => _ledgerName = ledger.name);
     }
   }
 
@@ -56,9 +73,19 @@ class _AddEntryScreenState extends State<AddEntryScreen> {
     super.dispose();
   }
 
+  double _parseAmount(String raw) {
+    final cleaned = raw
+        .replaceAll(' ', '')
+        .replaceAll('\u00A0', '')
+        .replaceAll(RegExp(r',(?=\d{3})'), '')
+        .replaceAll(',', '.');
+    return double.parse(cleaned);
+  }
+
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
     final l10n = AppLocalizations.of(context);
+    final currency = context.read<CurrencyProvider>().symbol;
     setState(() => _loading = true);
     try {
       if (_isEditing) {
@@ -66,13 +93,9 @@ class _AddEntryScreenState extends State<AddEntryScreen> {
         final updated = e.copyWith(
           type: _type,
           category: _category,
-          amount: double.parse(
-            _amountCtrl.text
-              .replaceAll(' ', '')
-              .replaceAll(RegExp(r',(?=\d{3})'), '')
-              .replaceAll(',', '.'),
-          ),
-          description: _descCtrl.text.trim().isEmpty ? null : _descCtrl.text.trim(),
+          amount: _parseAmount(_amountCtrl.text),
+          description:
+              _descCtrl.text.trim().isEmpty ? null : _descCtrl.text.trim(),
           date: _selectedDate,
           isRecurring: _isRecurring,
           frequency: _isRecurring ? _frequency : null,
@@ -82,7 +105,15 @@ class _AddEntryScreenState extends State<AddEntryScreen> {
         if (!_isRecurring) {
           await NotificationService.instance.cancel(e.id!);
         } else {
-          await _scheduleNotification(updated.id!, updated.type, updated.amount, updated.description, _frequency);
+          await _scheduleNotification(
+            updated.id!,
+            updated.type,
+            updated.amount,
+            updated.description,
+            _frequency,
+            currency,
+            l10n,
+          );
         }
         if (!mounted) return;
         showSuccess(context, l10n.entryUpdated);
@@ -91,23 +122,27 @@ class _AddEntryScreenState extends State<AddEntryScreen> {
           ledgerId: widget.ledgerId,
           type: _type,
           category: _category,
-          amount: double.parse(
-            _amountCtrl.text
-              .replaceAll(' ', '')
-              .replaceAll(RegExp(r',(?=\d{3})'), '')
-              .replaceAll(',', '.'),
-          ),
-          description: _descCtrl.text.trim().isEmpty ? null : _descCtrl.text.trim(),
+          amount: _parseAmount(_amountCtrl.text),
+          description:
+              _descCtrl.text.trim().isEmpty ? null : _descCtrl.text.trim(),
           date: _selectedDate,
           isRecurring: _isRecurring,
           frequency: _isRecurring ? _frequency : null,
         );
         final id = await _repo.insertEntry(entry);
-        await _scheduleNotification(id, _type, entry.amount, entry.description, _frequency);
+        await _scheduleNotification(
+          id,
+          _type,
+          entry.amount,
+          entry.description,
+          _frequency,
+          currency,
+          l10n,
+        );
         if (!mounted) return;
         showSuccess(context, l10n.entryAdded);
       }
-      Navigator.pop(context, true);
+      if (mounted) Navigator.pop(context, true);
     } catch (e) {
       if (!mounted) return;
       showError(context, l10n.genericError(e));
@@ -116,177 +151,188 @@ class _AddEntryScreenState extends State<AddEntryScreen> {
     }
   }
 
-  Future<void> _scheduleNotification(int id, EntryType type, double amount, String? desc, RecurrenceFrequency freq) async {
+  Future<void> _scheduleNotification(
+    int id,
+    EntryType type,
+    double amount,
+    String? desc,
+    RecurrenceFrequency freq,
+    String currency,
+    AppLocalizations l10n,
+  ) async {
     if (!_isRecurring) return;
     await NotificationService.instance.scheduleRecurring(
       entryId: id,
-      title: type == EntryType.income ? 'Revenu récurrent' : 'Dépense récurrente',
-      body: '${amount.toStringAsFixed(2)} DT${desc != null ? ' - $desc' : ''}',
+      title: type == EntryType.income
+          ? l10n.recurringIncomeNotification
+          : l10n.recurringExpenseNotification,
+      body:
+          '${moneyWithCurrency(amount, currency)}${desc != null ? ' - $desc' : ''}',
       frequency: freq,
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final isIncome = _type == EntryType.income;
-    final cs = Theme.of(context).colorScheme;
-    return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      appBar: AppBar(
-        title: Text(_isEditing ? l10n.editEntry : l10n.newEntry),
-        leading: IconButton(
-          icon: const Icon(Icons.close),
-          onPressed: () => Navigator.pop(context),
-        ),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Form(
-          key: _formKey,
+  String _frequencyLabel(AppLocalizations l10n, RecurrenceFrequency frequency) {
+    return switch (frequency) {
+      RecurrenceFrequency.daily => l10n.daily,
+      RecurrenceFrequency.weekly => l10n.weekly,
+      RecurrenceFrequency.monthly => l10n.monthly,
+      RecurrenceFrequency.yearly => l10n.yearly,
+    };
+  }
+
+  Future<void> _pickFrequency(AppLocalizations l10n) async {
+    final palette = context.palette;
+    final picked = await showCarnetSheet<RecurrenceFrequency>(
+      context,
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildTypeToggle(),
-              const SizedBox(height: 16),
-              _buildCategoryGrid(),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: _amountCtrl,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                style: TextStyle(color: cs.onSurface, fontSize: 28, fontWeight: FontWeight.bold),
-                textAlign: TextAlign.center,
-                validator: (v) {
-                  if (v == null || v.isEmpty) return l10n.amountRequired;
-                  final val = double.tryParse(v.replaceAll(',', '.'));
-                  if (val == null || val <= 0) return l10n.invalidAmount;
-                  return null;
-                },
-                decoration: InputDecoration(
-                  hintText: '0.00',
-                  hintStyle: TextStyle(color: cs.onSurface.withValues(alpha: 0.24), fontSize: 28),
-                  suffixText: 'DT',
-                  suffixStyle: TextStyle(color: isIncome ? AppColors.success : AppColors.danger, fontSize: 20, fontWeight: FontWeight.bold),
-                  filled: true,
-                  fillColor: cs.surface,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.lg), borderSide: BorderSide.none),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(AppRadius.lg),
-                    borderSide: BorderSide(color: isIncome ? AppColors.success : AppColors.danger),
-                  ),
-                  errorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.lg), borderSide: const BorderSide(color: AppColors.danger)),
-                  focusedErrorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.lg), borderSide: const BorderSide(color: AppColors.danger)),
-                ),
+              Text(
+                l10n.frequency,
+                style: Theme.of(context).textTheme.titleLarge,
               ),
-              const SizedBox(height: 16),
-              AppTextField(label: l10n.ledgerDesc, controller: _descCtrl, prefixIcon: Icons.notes),
-              const SizedBox(height: 16),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(14)),
-                child: ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: Icon(Icons.calendar_today, color: cs.onSurface.withValues(alpha: 0.6)),
-                  title: Text(
-                    '${_selectedDate.day.toString().padLeft(2, '0')}/${_selectedDate.month.toString().padLeft(2, '0')}/${_selectedDate.year}',
-                    style: TextStyle(color: cs.onSurface),
-                  ),
-                  trailing: Text(l10n.selectDate, style: TextStyle(color: cs.secondary)),
-                  onTap: () async {
-                    final picked = await showDatePicker(context: context, initialDate: _selectedDate, firstDate: DateTime(2000), lastDate: DateTime(2100));
-                    if (picked != null) setState(() => _selectedDate = picked);
-                  },
-                ),
-              ),
-              const SizedBox(height: 16),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(14)),
-                child: SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(l10n.recurring),
-                  value: _isRecurring,
-                  onChanged: (v) => setState(() => _isRecurring = v),
-                  activeTrackColor: cs.secondary.withValues(alpha: 0.4),
-                  activeThumbColor: cs.secondary,
-                ),
-              ),
-              if (_isRecurring) ...[
-                const SizedBox(height: 12),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(14)),
-                  child: DropdownButtonFormField<RecurrenceFrequency>(
-                    initialValue: _frequency,
-                    decoration: InputDecoration(labelText: l10n.frequency, border: InputBorder.none),
-                    items: _frequencies.map((f) {
-                      final label = switch (f) {
-                        RecurrenceFrequency.daily => l10n.daily,
-                        RecurrenceFrequency.weekly => l10n.weekly,
-                        RecurrenceFrequency.monthly => l10n.monthly,
-                        RecurrenceFrequency.yearly => l10n.yearly,
-                      };
-                      return DropdownMenuItem(value: f, child: Text(label));
-                    }).toList(),
-                    onChanged: (v) {
-                      if (v != null) setState(() => _frequency = v);
-                    },
+              const SizedBox(height: 12),
+              for (final frequency in _frequencies)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: CarnetMenuRow(
+                    icon: Icons.event_repeat_rounded,
+                    label: _frequencyLabel(l10n, frequency),
+                    onTap: () => popCarnetSheet(context, frequency),
+                    trailing: frequency == _frequency
+                        ? Icon(
+                            Icons.check_rounded,
+                            size: 19,
+                            color: palette.accent,
+                          )
+                        : null,
                   ),
                 ),
-              ],
-              const SizedBox(height: 36),
-              PrimaryButton(
-                label: _isEditing ? l10n.saveChanges : (isIncome ? l10n.saveIncome : l10n.saveExpense),
-                onPressed: _save,
-                isLoading: _loading,
-              ),
             ],
           ),
         ),
       ),
     );
+    if (picked != null && mounted) {
+      setState(() => _frequency = picked);
+    }
   }
 
-  Widget _buildTypeToggle() {
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
     final l10n = AppLocalizations.of(context);
-    final cs = Theme.of(context).colorScheme;
     final isIncome = _type == EntryType.income;
+    final currency = context.watch<CurrencyProvider>().symbol;
+
+    return Scaffold(
+      backgroundColor: palette.paper,
+      appBar: AppBar(
+        toolbarHeight: 66,
+        centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.close_rounded),
+          onPressed: () => Navigator.pop(context),
+        ),
+        title: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              _isEditing ? l10n.editEntry : l10n.newEntry,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            if (_ledgerName != null) ...[
+              const SizedBox(height: 2),
+              Text(
+                _ledgerName!,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: palette.ink3,
+                      fontSize: 10,
+                    ),
+              ),
+            ],
+          ],
+        ),
+      ),
+      body: Form(
+        key: _formKey,
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 760),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+              children: [
+                _buildTypeToggle(l10n),
+                const SizedBox(height: 13),
+                _buildAmountBox(l10n, isIncome, currency),
+                const SizedBox(height: 15),
+                _buildCategoryTitle(l10n),
+                _buildCategoryGrid(l10n),
+                const SizedBox(height: 15),
+                _buildMetaFields(l10n),
+              ],
+            ),
+          ),
+        ),
+      ),
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          color: palette.card,
+          border: Border(top: BorderSide(color: palette.rule)),
+        ),
+        child: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
+            child: PrimaryButton(
+              label: _isEditing
+                  ? l10n.saveChanges
+                  : (isIncome ? l10n.saveIncome : l10n.saveExpense),
+              onPressed: _save,
+              isLoading: _loading,
+              icon: Icons.check_rounded,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTypeToggle(AppLocalizations l10n) {
     return Container(
-      decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(14)),
+      padding: const EdgeInsets.all(5),
+      decoration: BoxDecoration(
+        color: context.palette.paperDeep,
+        borderRadius: BorderRadius.circular(16),
+      ),
       child: Row(
         children: [
           Expanded(
-            child: GestureDetector(
-              onTap: () => setState(() => _type = EntryType.income),
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                decoration: BoxDecoration(color: isIncome ? AppColors.success : Colors.transparent, borderRadius: BorderRadius.circular(14)),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.arrow_upward_rounded, color: isIncome ? Colors.white : cs.onSurface.withValues(alpha: 0.38), size: 18),
-                    const SizedBox(width: 6),
-                    Text(l10n.income, style: TextStyle(color: isIncome ? Colors.white : cs.onSurface.withValues(alpha: 0.38), fontWeight: FontWeight.bold)),
-                  ],
-                ),
-              ),
+            child: _TypeTab(
+              label: l10n.expense,
+              icon: Icons.arrow_upward_rounded,
+              active: _type == EntryType.expense,
+              color: context.palette.brick,
+              onTap: () => setState(() => _type = EntryType.expense),
             ),
           ),
+          const SizedBox(width: 5),
           Expanded(
-            child: GestureDetector(
-              onTap: () => setState(() => _type = EntryType.expense),
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                decoration: BoxDecoration(color: !isIncome ? AppColors.danger : Colors.transparent, borderRadius: BorderRadius.circular(14)),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.arrow_downward_rounded, color: !isIncome ? Colors.white : cs.onSurface.withValues(alpha: 0.38), size: 18),
-                    const SizedBox(width: 6),
-                    Text(l10n.expense, style: TextStyle(color: !isIncome ? Colors.white : cs.onSurface.withValues(alpha: 0.38), fontWeight: FontWeight.bold)),
-                  ],
-                ),
-              ),
+            child: _TypeTab(
+              label: l10n.income,
+              icon: Icons.arrow_downward_rounded,
+              active: _type == EntryType.income,
+              color: context.palette.forest,
+              onTap: () => setState(() => _type = EntryType.income),
             ),
           ),
         ],
@@ -294,53 +340,371 @@ class _AddEntryScreenState extends State<AddEntryScreen> {
     );
   }
 
-  Widget _buildCategoryGrid() {
-    final cs = Theme.of(context).colorScheme;
+  Widget _buildAmountBox(
+    AppLocalizations l10n,
+    bool isIncome,
+    String currency,
+  ) {
+    final palette = context.palette;
+    final color = isIncome ? palette.forest : palette.brick;
+
+    return CarnetCard(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.amount.toUpperCase(),
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                        color: palette.ink3,
+                        fontSize: 10,
+                        letterSpacing: 1.3,
+                      ),
+                ),
+              ),
+              Text(
+                isIncome ? l10n.income : l10n.expense,
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      color: color,
+                      fontSize: 10,
+                      letterSpacing: 0.8,
+                    ),
+              ),
+            ],
+          ),
+          TextFormField(
+            controller: _amountCtrl,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            textInputAction: TextInputAction.next,
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'[0-9.,\s]')),
+            ],
+            style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                  color: color,
+                  fontSize: 42,
+                  height: 1.15,
+                ),
+            validator: (v) {
+              if (v == null || v.trim().isEmpty) return l10n.amountRequired;
+              try {
+                final value = _parseAmount(v);
+                if (value <= 0) return l10n.invalidAmount;
+              } catch (_) {
+                return l10n.invalidAmount;
+              }
+              return null;
+            },
+            decoration: InputDecoration(
+              hintText: '0,00',
+              hintStyle: Theme.of(context).textTheme.displaySmall?.copyWith(
+                    color: palette.ink3.withValues(alpha: 0.35),
+                    fontSize: 42,
+                    height: 1.15,
+                  ),
+              suffixText: currency,
+              suffixStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: palette.ink3,
+                    fontSize: 13,
+                  ),
+              border: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              focusedBorder: InputBorder.none,
+              errorBorder: InputBorder.none,
+              focusedErrorBorder: InputBorder.none,
+              contentPadding: EdgeInsets.zero,
+              isDense: true,
+            ),
+          ),
+          Text(
+            l10n.tapToEnterAmount,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: palette.ink3,
+                  fontSize: 10,
+                ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCategoryTitle(AppLocalizations l10n) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 2),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
+        children: [
+          Expanded(
+            child: Text(
+              l10n.category,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+          ),
+          Text(
+            l10n.chooseOne,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: context.palette.ink3,
+                  fontSize: 10,
+                ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCategoryGrid(AppLocalizations l10n) {
     final lang = Localizations.localeOf(context).languageCode;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text('Catégorie', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: cs.onSurface.withValues(alpha: 0.6))),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        const gap = 7.0;
+        final tileWidth = (constraints.maxWidth - gap * 2) / 3;
+        return Wrap(
+          spacing: gap,
+          runSpacing: gap,
           children: EntryCategory.all.map((cat) {
-            final catType = cat.defaultType;
             final selected = _category == cat.key;
-            return GestureDetector(
-              onTap: () {
-                setState(() {
-                  if (selected) {
-                    _category = null;
-                  } else {
-                    _category = cat.key;
-                    if (_type.name != catType) {
-                      _type = EntryType.values.firstWhere((t) => t.name == catType);
+            return SizedBox(
+              width: tileWidth,
+              child: _CategoryTile(
+                icon: cat.icon,
+                label: cat.localizedName(lang),
+                color: cat.color,
+                selected: selected,
+                onTap: () {
+                  HapticFeedback.selectionClick();
+                  setState(() {
+                    if (selected) {
+                      _category = null;
+                    } else {
+                      _category = cat.key;
+                      if (_type.name != cat.defaultType) {
+                        _type = EntryType.values.firstWhere(
+                          (t) => t.name == cat.defaultType,
+                        );
+                      }
                     }
-                  }
-                });
-              },
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                decoration: BoxDecoration(
-                  color: selected ? cat.color.withValues(alpha: 0.15) : cs.surfaceContainerHighest.withValues(alpha: 0.5),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: selected ? cat.color : Colors.transparent, width: 1.5),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(cat.icon, size: 16, color: selected ? cat.color : cs.onSurface.withValues(alpha: 0.5)),
-                    const SizedBox(width: 6),
-                    Text(cat.localizedName(lang), style: TextStyle(fontSize: 13, fontWeight: selected ? FontWeight.w600 : FontWeight.normal, color: selected ? cat.color : cs.onSurface.withValues(alpha: 0.7))),
-                  ],
-                ),
+                  });
+                },
               ),
             );
           }).toList(),
+        );
+      },
+    );
+  }
+
+  Widget _buildMetaFields(AppLocalizations l10n) {
+    final palette = context.palette;
+    final dateLabel =
+        '${_selectedDate.day.toString().padLeft(2, '0')}/${_selectedDate.month.toString().padLeft(2, '0')}/${_selectedDate.year}';
+
+    return CarnetGroup(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(14, 6, 14, 6),
+          child: Row(
+            children: [
+              IconBadge(
+                icon: Icons.edit_outlined,
+                color: palette.ink2,
+                size: 32,
+                iconSize: 16,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: TextFormField(
+                  controller: _descCtrl,
+                  textInputAction: TextInputAction.done,
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        fontSize: 12.5,
+                      ),
+                  decoration: InputDecoration(
+                    labelText: l10n.description,
+                    labelStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: palette.ink3,
+                          fontSize: 11,
+                        ),
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    isDense: true,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
+        CarnetMenuRow(
+          icon: Icons.calendar_today_outlined,
+          label: l10n.date,
+          value: dateLabel,
+          onTap: () async {
+            final picked = await showDatePicker(
+              context: context,
+              initialDate: _selectedDate,
+              firstDate: DateTime(2000),
+              lastDate: DateTime(2100),
+            );
+            if (picked != null) setState(() => _selectedDate = picked);
+          },
+        ),
+        CarnetMenuRow(
+          icon: Icons.repeat_rounded,
+          label: l10n.repeat,
+          onTap: () => setState(() => _isRecurring = !_isRecurring),
+          trailing: Switch.adaptive(
+            value: _isRecurring,
+            onChanged: (v) => setState(() => _isRecurring = v),
+          ),
+        ),
+        if (_isRecurring)
+          CarnetMenuRow(
+            icon: Icons.schedule_rounded,
+            label: l10n.frequency,
+            value: _frequencyLabel(l10n, _frequency),
+            onTap: () => _pickFrequency(l10n),
+          ),
       ],
+    );
+  }
+}
+
+class _TypeTab extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final bool active;
+  final Color color;
+  final VoidCallback onTap;
+
+  const _TypeTab({
+    required this.label,
+    required this.icon,
+    required this.active,
+    required this.color,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    return Material(
+      color: active ? palette.card : Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: active ? palette.rule : Colors.transparent),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: SizedBox(
+          height: 48,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 16, color: active ? color : palette.ink3),
+              const SizedBox(width: 6),
+              Text(
+                label,
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: active ? color : palette.ink3,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                    ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CategoryTile extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final Color color;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _CategoryTile({
+    required this.icon,
+    required this.label,
+    required this.color,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    return Material(
+      color: selected ? palette.accentSoft : palette.card,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(13),
+        side: BorderSide(
+          color: selected ? palette.accent : palette.rule,
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: SizedBox(
+          height: 62,
+          child: Stack(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      icon,
+                      size: 17,
+                      color: selected ? palette.accentInk : color,
+                    ),
+                    const SizedBox(height: 5),
+                    Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            color: selected
+                                ? palette.accentInk
+                                : palette.ink2,
+                            fontSize: 10,
+                            letterSpacing: 0,
+                            fontWeight: FontWeight.w800,
+                          ),
+                    ),
+                  ],
+                ),
+              ),
+              if (selected)
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: Container(
+                    width: 13,
+                    height: 13,
+                    decoration: BoxDecoration(
+                      color: palette.accent,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: palette.accentSoft,
+                        width: 2.5,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

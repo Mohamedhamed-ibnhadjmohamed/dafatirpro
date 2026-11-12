@@ -14,12 +14,36 @@ class EntryCategory {
   });
 
   static const List<EntryCategory> all = [
-    EntryCategory(key: 'food', icon: Icons.fastfood, color: Colors.orange),
-    EntryCategory(key: 'transport', icon: Icons.directions_car, color: Colors.blue),
-    EntryCategory(key: 'studies', icon: Icons.school, color: Colors.purple),
-    EntryCategory(key: 'health', icon: Icons.local_hospital, color: Colors.red),
-    EntryCategory(key: 'leisure', icon: Icons.sports_esports, color: Colors.green),
-    EntryCategory(key: 'subscriptions', icon: Icons.subscriptions, color: Colors.teal),
+    EntryCategory(
+      key: 'food',
+      icon: Icons.restaurant_outlined,
+      color: Color(0xFFB4502A),
+    ),
+    EntryCategory(
+      key: 'transport',
+      icon: Icons.directions_car_outlined,
+      color: Color(0xFF4E7A6A),
+    ),
+    EntryCategory(
+      key: 'studies',
+      icon: Icons.school_outlined,
+      color: Color(0xFF7A5F8A),
+    ),
+    EntryCategory(
+      key: 'health',
+      icon: Icons.medical_services_outlined,
+      color: Color(0xFFB04434),
+    ),
+    EntryCategory(
+      key: 'leisure',
+      icon: Icons.sports_esports_outlined,
+      color: Color(0xFF2E6B4F),
+    ),
+    EntryCategory(
+      key: 'subscriptions',
+      icon: Icons.subscriptions_outlined,
+      color: Color(0xFFB07C22),
+    ),
   ];
 
   static final _map = {for (final c in all) c.key: c};

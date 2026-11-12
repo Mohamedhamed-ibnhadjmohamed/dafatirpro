@@ -48,7 +48,6 @@ dependencies:
   pdf: ^3.11.2
   printing: ^5.13.4
   file_picker: ^10.0.0
-  google_fonts: ^8.1.0
   flutter_slidable: ^4.0.3
 
 dev_dependencies:
@@ -62,7 +61,7 @@ flutter_launcher_icons:
   android: true
   ios: true
   image_path: "assets/logo.png"
-  adaptive_icon_background: "#1E3A8A"
+  adaptive_icon_background: "#B4502A"
   adaptive_icon_foreground: "assets/logo.png"
   remove_alpha_ios: true
   min_sdk_android: 21
@@ -84,6 +83,14 @@ flutter:
     - assets/logo_splash.png
     - assets/logo_login.png
     - assets/logo_register.png
+
+  fonts:
+    - family: Fraunces
+      fonts:
+        - asset: assets/fonts/Fraunces-Variable.ttf
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/Manrope-Variable.ttf
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

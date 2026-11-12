@@ -10,6 +10,9 @@ import '../../core/logger_service.dart';
 class UserRepository {
   static const _tag = 'UserRepository';
 
+  /// Nom interne du profil utilisé en mode local (sans compte).
+  static const localProfileName = '__local_profile__';
+
   Future<int> insertUser(User user) async {
     try {
       final db = await DBHelper.database;
@@ -26,6 +29,69 @@ class UserRepository {
     } catch (e, st) {
       LoggerService.instance.error('insertUser failed', tag: _tag, error: e, stackTrace: st);
       throw DatabaseException("Erreur lors de l'inscription", stackTrace: st);
+    }
+  }
+
+  /// Retourne l'identifiant du profil local, en le créant au besoin.
+  /// Ce profil interne permet d'utiliser l'application sans compte tout en
+  /// conservant la contrainte de clé étrangère `ledgers.user_id`.
+  Future<int> ensureLocalUser() async {
+    try {
+      final db = await DBHelper.database;
+      final existing = await db.query(
+        AppDatabase.usersTable,
+        columns: ['id'],
+        where: 'name = ? AND phone = ?',
+        whereArgs: [localProfileName, 'local_profile'],
+        limit: 1,
+      );
+      if (existing.isNotEmpty) return existing.first['id'] as int;
+
+      final user = User(
+        name: localProfileName,
+        phone: 'local_profile',
+        // Mot de passe aléatoire : ce profil n'est pas destiné à la connexion.
+        password: PasswordHasher.hash(
+          'local-${DateTime.now().microsecondsSinceEpoch}',
+        ),
+        createdAt: DateTime.now(),
+      );
+      return await db.insert(AppDatabase.usersTable, user.toMap());
+    } catch (e, st) {
+      LoggerService.instance.error('ensureLocalUser failed', tag: _tag, error: e, stackTrace: st);
+      throw DatabaseException("Erreur lors de la création du profil local", stackTrace: st);
+    }
+  }
+
+  /// Rattache les données du profil local [fromUserId] au compte [toUserId].
+  /// Appelé lorsqu'un utilisateur en mode local crée un compte.
+  Future<void> transferDataToUser(int fromUserId, int toUserId) async {
+    if (fromUserId == toUserId) return;
+    try {
+      final db = await DBHelper.database;
+      await db.transaction((txn) async {
+        await txn.update(
+          AppDatabase.ledgersTable,
+          {'user_id': toUserId},
+          where: 'user_id = ?',
+          whereArgs: [fromUserId],
+        );
+        await txn.update(
+          AppDatabase.redeemCodesTable,
+          {'used_by': toUserId},
+          where: 'used_by = ?',
+          whereArgs: [fromUserId],
+        );
+        await txn.update(
+          AppDatabase.redeemCodesTable,
+          {'created_by': toUserId},
+          where: 'created_by = ?',
+          whereArgs: [fromUserId],
+        );
+      });
+    } catch (e, st) {
+      LoggerService.instance.error('transferDataToUser failed', tag: _tag, error: e, stackTrace: st);
+      throw DatabaseException("Erreur lors du transfert des données locales", stackTrace: st);
     }
   }
 
